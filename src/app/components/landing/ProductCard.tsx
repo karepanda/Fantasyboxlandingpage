@@ -2,7 +2,7 @@ import { lazy, Suspense, useEffect, useRef, useState, type KeyboardEvent } from 
 import { CheckCircle } from "lucide-react";
 import { FantasyButton } from "./FantasyButton";
 import { useTranslation } from "react-i18next";
-import type { ProductContents, ResponsiveImage } from "../../data/landing-data";
+import type { ProductContents, ProductImage } from "../../data/landing-data";
 import { BoxContentsDialog } from "./BoxContentsDialog";
 import {
     trackProductRequestOpened,
@@ -20,7 +20,7 @@ interface ProductCardProps {
     price?: string;
     originalPrice?: string;
     includes: string[];
-    img: ResponsiveImage;
+    img: ProductImage;
     onRequestBox: () => void;
     footerNote?: string;
     buttonText?: string;
@@ -94,20 +94,15 @@ export function ProductCard({
                         <span>{t(price)}</span>
                     </div>
                 )}
-                <picture className="block">
-                    <source type={img.mimeType ?? "image/webp"} srcSet={img.srcSet} sizes="(min-width: 64rem) calc((100vw - 5.5rem) / 3), (min-width: 48rem) calc((100vw - 4rem) / 2), calc(100vw - 2.5rem)" />
-                    <img
-                        src={img.src}
-                        srcSet={img.srcSet}
-                        sizes="(min-width: 64rem) calc((100vw - 5.5rem) / 3), (min-width: 48rem) calc((100vw - 4rem) / 2), calc(100vw - 2.5rem)"
-                        width={img.width}
-                        height={img.height}
-                        alt={translatedName}
-                        loading="lazy"
-                        decoding="async"
-                        className="h-64 w-full object-cover"
-                    />
-                </picture>
+                <img
+                    src={img.src}
+                    width={img.width}
+                    height={img.height}
+                    alt={translatedName}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-64 w-full object-cover"
+                />
                 <div className="absolute inset-0 flex items-center justify-center bg-black/40 opacity-0 transition-opacity duration-200 group-hover:opacity-100">
                     <p className="text-white text-center text-lg font-medium">{t("viewImage")}</p>
                 </div>
@@ -163,7 +158,7 @@ export function ProductCard({
                     onClick={() => setIsZoomed(false)}
                 >
                     <img
-                        src={img.fullSrc}
+                        src={img.src}
                         width={img.width}
                         height={img.height}
                         alt={translatedName}

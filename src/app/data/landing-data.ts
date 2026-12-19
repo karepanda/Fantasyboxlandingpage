@@ -1,143 +1,78 @@
 
 
-import classicBoxFull from "../../imports/classicFantasyBoxOrange.webp";
-import classicBox480 from "../../imports/classicFantasyBoxOrange-480.webp";
 import classicBox768 from "../../imports/classicFantasyBoxOrange-768.webp";
-import classicBox1024 from "../../imports/classicFantasyBoxOrange-1024.webp";
-import cozyBoxFull from "../../imports/cozyFantasyBoxBlue.webp";
-import cozyBox480 from "../../imports/cozyFantasyBoxBlue-480.webp";
 import cozyBox768 from "../../imports/cozyFantasyBoxBlue-768.webp";
-import cozyBox1024 from "../../imports/cozyFantasyBoxBlue-1024.webp";
-import bookmarksFull from "../../imports/set front.webp";
-import bookmarks480 from "../../imports/set front-480.webp";
 import bookmarks768 from "../../imports/set front-768.webp";
-import bookmarks1024 from "../../imports/set front-1024.webp";
-import bookSleeveFull from "../../imports/bookSleeve.webp";
-import bookSleeve480 from "../../imports/bookSleeve-480.webp";
 import bookSleeve768 from "../../imports/bookSleeve-768.webp";
-import bookSleeve1024 from "../../imports/bookSleeve-1024.webp";
-import sleeveBlackWhiteFull from "../../imports/fundas Pequenas VMB-BGN.webp";
-import sleeveBlackWhite480 from "../../imports/fundas Pequenas VMB-BGN-480.webp";
 import sleeveBlackWhite768 from "../../imports/fundas Pequenas VMB-BGN-768.webp";
-import sleeveBlackWhite1024 from "../../imports/fundas Pequenas VMB-BGN-1024.webp";
-import sleeveRedWhiteFull from "../../imports/bookSleeve roja.webp";
-import sleeveRedWhite480 from "../../imports/bookSleeve roja-480.webp";
 import sleeveRedWhite768 from "../../imports/bookSleeve roja-768.webp";
-import sleeveRedWhite1024 from "../../imports/bookSleeve roja-1024.webp";
-import coverPinkGreenFull from "../../imports/BookCover RVB.webp";
-import coverPinkGreen480 from "../../imports/BookCover RVB-480.webp";
 import coverPinkGreen768 from "../../imports/BookCover RVB-768.webp";
-import coverPinkGreen1024 from "../../imports/BookCover RVB-1024.webp";
-import sleeveKindleFull from "../../imports/funda kindle VMB.webp";
-import sleeveKindle480 from "../../imports/funda kindle VMB-480.webp";
 import sleeveKindle768 from "../../imports/funda kindle VMB-768.webp";
-import sleeveKindle1024 from "../../imports/funda kindle VMB-1024.webp";
-import toteBagsFull from "../../imports/tote1 prefiero estar leyendo.png";
-import toteBags480 from "../../imports/tote1-480.jpg";
 import toteBags768 from "../../imports/tote1-768.jpg";
-import toteBags1024 from "../../imports/tote1-1024.jpg";
 import type { AnalyticsProductId } from "@/lib/analytics.ts";
 
-export interface ResponsiveImage {
+export interface ProductImage {
   src: string;
-  srcSet: string;
-  fullSrc: string;
-  mimeType?: string;
   width: number;
   height: number;
 }
 
-function createResponsiveImage(
-  fullSrc: string,
-  src480: string,
-  src768: string,
-  src1024: string,
+function createProductImage(
+  src: string,
   width: number,
   height: number,
-  mimeType = "image/webp",
-): ResponsiveImage {
+): ProductImage {
   return {
-    src: src1024,
-    srcSet: `${src480} 480w, ${src768} 768w, ${src1024} 1024w`,
-    fullSrc,
-    mimeType,
+    src,
     width,
     height,
   };
 }
 
-const classicBoxImage = createResponsiveImage(
-  classicBoxFull,
-  classicBox480,
+const classicBoxImage = createProductImage(
   classicBox768,
-  classicBox1024,
-  3072,
-  4096,
+  768,
+  1024,
 );
-const cozyBoxImage = createResponsiveImage(
-  cozyBoxFull,
-  cozyBox480,
+const cozyBoxImage = createProductImage(
   cozyBox768,
-  cozyBox1024,
-  3071,
-  4096,
+  768,
+  1024,
 );
-const bookmarksImage = createResponsiveImage(
-  bookmarksFull,
-  bookmarks480,
+const bookmarksImage = createProductImage(
   bookmarks768,
-  bookmarks1024,
-  3072,
-  4096,
+  768,
+  1024,
 );
-const bookSleeveImage = createResponsiveImage(
-  bookSleeveFull,
-  bookSleeve480,
+const bookSleeveImage = createProductImage(
   bookSleeve768,
-  bookSleeve1024,
-  4096,
-  3072,
+  768,
+  576,
 );
-const sleeveBlackWhiteImage = createResponsiveImage(
-  sleeveBlackWhiteFull,
-  sleeveBlackWhite480,
+const sleeveBlackWhiteImage = createProductImage(
   sleeveBlackWhite768,
-  sleeveBlackWhite1024,
-  3072,
-  4096,
+  768,
+  1024,
 );
-const sleeveRedWhiteImage = createResponsiveImage(
-  sleeveRedWhiteFull,
-  sleeveRedWhite480,
+const sleeveRedWhiteImage = createProductImage(
   sleeveRedWhite768,
-  sleeveRedWhite1024,
-  2772,
-  3697,
+  768,
+  1024,
 );
-const coverPinkGreenImage = createResponsiveImage(
-  coverPinkGreenFull,
-  coverPinkGreen480,
+const coverPinkGreenImage = createProductImage(
   coverPinkGreen768,
-  coverPinkGreen1024,
-  3072,
-  4096,
+  768,
+  1024,
 );
-const sleeveKindleImage = createResponsiveImage(
-  sleeveKindleFull,
-  sleeveKindle480,
+const sleeveKindleImage = createProductImage(
   sleeveKindle768,
-  sleeveKindle1024,
-  3072,
-  4096,
+  768,
+  1024,
 );
-const toteBagsImage = createResponsiveImage(
-  toteBagsFull,
-  toteBags480,
+const toteBagsImage = createProductImage(
   toteBags768,
-  toteBags1024,
-  1122,
-  1402,
-  "image/jpeg",
+  768,
+  960,
 );
 
 export interface ProductContentItem {
@@ -162,7 +97,7 @@ export interface Product {
   price?: string;
   originalPrice?: string;
   includes: string[];
-  img: ResponsiveImage;
+  img: ProductImage;
   footerNote?: string;
   buttonText?: string;
   contents?: ProductContents;
@@ -344,7 +279,7 @@ export interface FinishedProduct {
   price: string;
   colorName: string;
   colorValue: string;
-  img: ResponsiveImage;
+  img: ProductImage;
 }
 
 export const finishedProducts: FinishedProduct[] = [

@@ -3,7 +3,7 @@ import { X, CheckCircle } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { FantasyButton } from "./FantasyButton";
 import {useTranslation} from "react-i18next";
-import tote1Image from "../../../imports/tote1-480.jpg";
+import tote1Image from "../../../imports/tote1-768.jpg";
 import tote2Image from "../../../imports/tote2-480.jpg";
 import tote3Image from "../../../imports/tote3-480.jpg";
 import tote4Image from "../../../imports/tote4-480.jpg";
@@ -72,6 +72,8 @@ interface ToteDesignOption {
     value: string;
     labelKey: string;
     image: string;
+    width: number;
+    height: number;
 }
 
 const TOTE_DESIGN_OPTIONS: ToteDesignOption[] = [
@@ -79,31 +81,43 @@ const TOTE_DESIGN_OPTIONS: ToteDesignOption[] = [
         value: "Tote 1 - En este momento prefiero estar leyendo",
         labelKey: "fields.toteDesign.one",
         image: tote1Image,
+        width: 768,
+        height: 960,
     },
     {
         value: "Tote 2 - Me gustan mas los libros que las personas",
         labelKey: "fields.toteDesign.two",
         image: tote2Image,
+        width: 480,
+        height: 600,
     },
     {
         value: "Tote 3 - Un libro al dia mantiene la realidad alejada",
         labelKey: "fields.toteDesign.three",
         image: tote3Image,
+        width: 480,
+        height: 600,
     },
     {
         value: "Tote 4 - Traigo un libro en caso de que me aburra",
         labelKey: "fields.toteDesign.four",
         image: tote4Image,
+        width: 480,
+        height: 600,
     },
     {
         value: "Tote 5 - Mi unica terapia es leer",
         labelKey: "fields.toteDesign.five",
         image: tote5Image,
+        width: 480,
+        height: 600,
     },
     {
         value: "Tote 6 - Es un 10/10 pero desaparece cuando cierro el libro",
         labelKey: "fields.toteDesign.six",
         image: tote6Image,
+        width: 480,
+        height: 526,
     },
 ];
 
@@ -438,7 +452,7 @@ export function RequestForm({
                                     <div>
                                         <h3 className="fb-heading text-lg mb-4">{t("sections.chooseToteDesign")}</h3>
                                         <div className="fb-tote-design-grid">
-                                            {TOTE_DESIGN_OPTIONS.map((option, index) => (
+                                            {TOTE_DESIGN_OPTIONS.map((option) => (
                                                 <label key={option.value} className="fb-tote-design-option">
                                                     <input
                                                         type="radio"
@@ -449,8 +463,8 @@ export function RequestForm({
                                                     <span className="fb-tote-design-card">
                                                         <img
                                                             src={option.image}
-                                                            width={480}
-                                                            height={index === 5 ? 526 : 600}
+                                                            width={option.width}
+                                                            height={option.height}
                                                             alt={t(option.labelKey)}
                                                             loading="lazy"
                                                             decoding="async"
