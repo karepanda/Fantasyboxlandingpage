@@ -347,6 +347,11 @@ export interface PrivacyTranslations {
   accept: string;
 }
 
+export interface PromoTranslations {
+  text: string;
+  button: string;
+}
+
 export interface Resources {
   common: CommonTranslations;
   hero: HeroTranslations;
@@ -360,6 +365,7 @@ export interface Resources {
   footer: FooterTranslations;
   requestForm: RequestFormTranslations;
   privacy: PrivacyTranslations;
+  promo: PromoTranslations;
 }
 
 // Declare module to enable type-safe useTranslation hook

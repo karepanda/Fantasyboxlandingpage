@@ -1,5 +1,5 @@
 {
-  "title": "Nuestros Productos",
+  "title": "Nuestros productos",
   "footerNote": "El libro y el envío se añaden por separado",
   "buttonText": "Solicitar esta caja",
   "viewImage": "Ver imagen",
@@ -11,7 +11,7 @@
     "includes": {
       "book": "Tu libro elegido",
       "bookmark": "Marcapáginas",
-      "indexFlags": "Banderas índice",
+      "indexFlags": "Pestañas adhesivas",
       "stickyNotes": "Notas adhesivas",
       "pen": "Bolígrafo especial",
       "bookSleeve": "Funda para libro tejida a crochet"
@@ -19,10 +19,10 @@
   },
   "cozyBox": {
     "name": "FantasyBox Cozy",
-    "desc": "Comodidad mejorada con calidez extra y toques estéticos",
+    "desc": "La Classic + vela aromática + diario de lectura",
     "price": "37,00 €",
     "includes": {
-      "everything": "Todo lo del Clásico",
+      "everything": "Todo lo de Classic",
       "candle": "Vela temática",
       "journal": "Diario de lectura",
       "stationery": "Papelería extra y tres regalos"
@@ -55,7 +55,7 @@
   },
   "sleeve": {
     "buttonText": "Solicitar funda para libros",
-    "name": "Funda Tejida",
+    "name": "Funda tejida",
     "desc": "Funda hecha a mano para tu libro o e-reader",
     "price": "20,00 €",
     "includes": {
@@ -90,7 +90,7 @@
           "details": {
             "highlighter": "Resaltador",
             "transparentNotes": "Notas adhesivas transparentes",
-            "indexFlags": "Banderitas índice de 4 colores",
+            "indexFlags": "Pestañas adhesivas de 4 colores",
             "gelPen": "Bolígrafo de gel",
             "coloredPencil": "Lápiz de color"
           }

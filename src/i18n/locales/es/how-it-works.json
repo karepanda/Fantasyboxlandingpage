@@ -1,5 +1,5 @@
 {
-  "title": "Cómo Funciona",
+  "title": "Cómo funciona",
   "steps": {
     "one": {
       "title": "Elige tu libro",
@@ -7,7 +7,7 @@
     },
     "two": {
       "title": "Elige el estilo de caja",
-      "desc": "Selecciona entre nuestras opciones de cajas curadas y agrega extras"
+      "desc": "Selecciona entre nuestras opciones de cajas seleccionadas y agrega extras"
     },
     "three": {
       "title": "Obtén tu precio",
@@ -15,7 +15,7 @@
     },
     "four": {
       "title": "Preparación",
-      "desc": "Por favor, permita de 10 a 15 días para su envio"
+      "desc": "Ten en cuenta que la preparación tarda de 10 a 15 días"
     }
   }
 }

@@ -27,7 +27,7 @@ export function AestheticSection() {
     };
 
     return (
-        <section className="fb-section">
+        <section id="productos-terminados" className="fb-section fb-finished-products">
             <div className="fb-container">
                 <SectionTitle className="mb-4">
                     {t("title")}

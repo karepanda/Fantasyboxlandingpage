@@ -1,5 +1,5 @@
 {
-  "title": "Preguntas Frecuentes",
+  "title": "Preguntas frecuentes",
   "questions": {
     "one": {
       "q": "¿Es FantasyBox una suscripción?",
@@ -10,7 +10,7 @@
       "a": "¡Sí! Tú eliges el libro que deseas, y nosotros creamos la experiencia acogedora perfecta alrededor de él."
     },
     "three": {
-      "q": "¿Por qué necesito llenar un formulario?",
+      "q": "¿Por qué necesito rellenar un formulario?",
       "a": "El precio final depende de tu libro elegido y del destino de envío. Calculamos un precio personalizado para ti."
     },
     "four": {

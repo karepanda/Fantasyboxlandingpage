@@ -19,6 +19,10 @@
     font-family: var(--fb-font-body), serif;
 }
 
+.fb-finished-products {
+    scroll-margin-top: calc(var(--fb-promo-height, 0px) + 1rem);
+}
+
 .fb-section {
     padding: 4rem 1.25rem;
 }
@@ -602,3 +606,49 @@
         animation: none;
     }
 }
+
+html {
+    scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}
+
+/* PROMO-BAR START */
+.fb-promo-bar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem 0.75rem;
+    padding: 0.5rem 0.75rem;
+    background-color: var(--fb-tan);
+    color: var(--fb-dark);
+    font-size: 0.875rem;
+    text-align: center;
+    text-transform: uppercase;
+    font-weight: bold;
+}
+
+.fb-promo-bar__text {
+    flex: 0 1 auto;
+    max-width: 32rem;
+    margin: 0;
+    line-height: 1.4;
+}
+
+.fb-promo-button {
+    flex: 0 0 auto;
+    width: auto;
+    max-width: 100%;
+    padding: 0.45rem 0.85rem;
+    font-size: 0.875rem;
+    line-height: 1.25;
+}
+/* PROMO-BAR END */

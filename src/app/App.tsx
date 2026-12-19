@@ -11,6 +11,7 @@ import {
 } from "./components/landing";
 import { Header } from "./components/Header";
 import { AnalyticsConsentBanner } from "./components/AnalyticsConsent";
+import { PromoBar } from "./components/landing/PromoBar";
 
 export default function App() {
   const scrollToForm = () => {
@@ -19,6 +20,7 @@ export default function App() {
 
   return (
     <div className="fantasy-page">
+      <PromoBar />
       <Header />
       <HeroSection />
 
