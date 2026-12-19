@@ -19,9 +19,6 @@
     font-family: var(--fb-font-body), serif;
 }
 
-.fb-finished-products {
-    scroll-margin-top: calc(var(--fb-promo-height, 0px) + 1rem);
-}
 
 .fb-section {
     padding: 4rem 1.25rem;
@@ -618,6 +615,12 @@ html {
 }
 
 /* PROMO-BAR START */
+:root { --fb-promo-height: 0px; }
+
+.fb-finished-products {
+    scroll-margin-top: calc(var(--fb-promo-height, 0px) + 1rem);
+}
+
 .fb-promo-bar {
     position: sticky;
     top: 0;
