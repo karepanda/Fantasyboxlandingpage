@@ -17,6 +17,7 @@ interface ProductCardProps {
     name: string;
     productType?: string;
     desc: string;
+    highlight?: string;
     price?: string;
     originalPrice?: string;
     includes: string[];
@@ -32,6 +33,7 @@ export function ProductCard({
                                 name,
                                 productType,
                                 desc,
+                                highlight,
                                 price,
                                 originalPrice,
                                 includes,
@@ -116,6 +118,8 @@ export function ProductCard({
                 <p className="mb-4 opacity-80">
                     {t(desc)}
                 </p>
+
+                {highlight && <p className="fb-product-highlight">{t(highlight)}</p>}
 
                 <div className="mb-4">
 

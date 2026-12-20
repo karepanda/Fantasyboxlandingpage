@@ -25,6 +25,7 @@ export function ProductsSection({ onRequestBox }: ProductsSectionProps) {
                             name={product.name}
                             productType={product.productType}
                             desc={product.desc}
+                            highlight={product.highlight}
                             price={product.price}
                             originalPrice={product.originalPrice}
                             includes={product.includes}

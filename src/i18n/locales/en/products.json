@@ -1,5 +1,6 @@
 {
   "title": "Our Products",
+  "chooseBook": "Choose any book and the tones are coordinated with its cover.",
   "buttonText": "Request this box",
   "viewImage": "View image",
   "includesLabel": "Includes:",
@@ -58,6 +59,7 @@
     "name": "Knitted Sleeve",
     "desc": "Handmade sleeve for your book or e-reader",
     "price": "20.00 EUR",
+    "footerNote": "Shipping is added separately",
     "includes": {
       "fit": "Custom fit",
       "material": "Cozy knit material",

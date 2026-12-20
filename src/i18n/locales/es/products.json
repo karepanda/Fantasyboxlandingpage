@@ -1,5 +1,6 @@
 {
   "title": "Nuestros productos",
+  "chooseBook": "Eliges cualquier libro y los tonos van coordinados con su portada.",
   "footerNote": "El libro y el envío se añaden por separado",
   "buttonText": "Solicitar esta caja",
   "viewImage": "Ver imagen",
@@ -58,6 +59,7 @@
     "name": "Funda tejida",
     "desc": "Funda hecha a mano para tu libro o e-reader",
     "price": "20,00 €",
+    "footerNote": "El envío se añade aparte",
     "includes": {
       "fit": "Ajuste personalizado",
       "material": "Material tejido acogedor",

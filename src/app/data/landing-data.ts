@@ -94,6 +94,7 @@ export interface Product {
   name: string;
   productType?: string;
   desc: string;
+  highlight?: string;
   price?: string;
   originalPrice?: string;
   includes: string[];
@@ -116,6 +117,7 @@ export const products: Product[] = [
     analyticsId: "classic_box",
     name: "classicBox.name",
     desc: "classicBox.desc",
+    highlight: "chooseBook",
     price: "classicBox.price",
     includes: [
       "contentDialog.classic.items.sleeve.title",
@@ -176,6 +178,7 @@ export const products: Product[] = [
     analyticsId: "cozy_box",
     name: "cozyBox.name",
     desc: "cozyBox.desc",
+    highlight: "chooseBook",
     price: "cozyBox.price",
     includes: [
       "cozyBox.includes.everything",
@@ -267,7 +270,7 @@ export const products: Product[] = [
       "sleeve.includes.colors",
     ],
     img: bookSleeveImage,
-    footerNote: "footerNote",
+    footerNote: "sleeve.footerNote",
     buttonText: "sleeve.buttonText",
   },
 ];

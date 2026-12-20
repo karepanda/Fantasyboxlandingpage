@@ -192,6 +192,14 @@
     text-decoration: line-through;
 }
 
+.fb-product-highlight {
+    margin-bottom: 1rem;
+    color: var(--fb-brown);
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.5;
+}
+
 .fb-primary-button:hover {
     background-color: var(--fb-coffee);
 }

@@ -22,6 +22,7 @@ export interface HeroTranslations {
 
 export interface ProductsTranslations {
   title: string;
+  chooseBook: string;
   buttonText: string;
   viewImage: string;
   includesLabel: string;
@@ -67,6 +68,7 @@ export interface ProductsTranslations {
     name: string;
     desc: string;
     price: string;
+    footerNote: string;
     includes: {
       fit: string;
       material: string;
