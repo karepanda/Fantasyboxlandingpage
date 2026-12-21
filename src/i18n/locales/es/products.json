@@ -4,6 +4,8 @@
   "footerNote": "El libro y el envío se añaden por separado",
   "buttonText": "Solicitar esta caja",
   "viewImage": "Ver imagen",
+  "previousImage": "Imagen anterior",
+  "nextImage": "Imagen siguiente",
   "includesLabel": "Incluye:",
   "classicBox": {
     "name": "FantasyBox Classic",

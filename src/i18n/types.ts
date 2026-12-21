@@ -25,6 +25,8 @@ export interface ProductsTranslations {
   chooseBook: string;
   buttonText: string;
   viewImage: string;
+  previousImage: string;
+  nextImage: string;
   includesLabel: string;
   footerNote: string;
   classicBox: {
@@ -315,9 +317,9 @@ export interface RequestFormTranslations {
       required: string;
     };
     collection: {
+      winter: string;
       halloween: string;
       autumn: string;
-      christmas: string;
       required: string;
     };
     toteDesign: {

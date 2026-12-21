@@ -2,7 +2,9 @@
 
 import classicBox768 from "../../imports/classic-rosa-768.webp";
 import cozyBox768 from "../../imports/cozy-purple-768.webp";
-import bookmarks768 from "../../imports/set-halloween-768.webp";
+import winterBookmarks768 from "../../imports/set-winter-768.webp";
+import halloweenBookmarks768 from "../../imports/set-halloween-768.webp";
+import autumnBookmarks768 from "../../imports/set-autunm-768.webp";
 import bookSleeve768 from "../../imports/bookSleeve-768.webp";
 import sleeveBlackWhite768 from "../../imports/fundas Pequenas VMB-BGN-768.webp";
 import sleeveRedWhite768 from "../../imports/bookSleeve roja-768.webp";
@@ -39,8 +41,18 @@ const cozyBoxImage = createProductImage(
   768,
   1024,
 );
-const bookmarksImage = createProductImage(
-  bookmarks768,
+const winterBookmarksImage = createProductImage(
+  winterBookmarks768,
+  768,
+  1024,
+);
+const halloweenBookmarksImage = createProductImage(
+  halloweenBookmarks768,
+  768,
+  1024,
+);
+const autumnBookmarksImage = createProductImage(
+  autumnBookmarks768,
   768,
   1024,
 );
@@ -75,6 +87,32 @@ const toteBagsImage = createProductImage(
   960,
 );
 
+export interface BookmarkCollection {
+  value: "winter" | "halloween" | "autumn";
+  labelKey: string;
+  image: ProductImage;
+}
+
+export type BookmarkCollectionValue = BookmarkCollection["value"];
+
+export const BOOKMARK_COLLECTIONS: BookmarkCollection[] = [
+  {
+    value: "winter",
+    labelKey: "fields.collection.winter",
+    image: winterBookmarksImage,
+  },
+  {
+    value: "halloween",
+    labelKey: "fields.collection.halloween",
+    image: halloweenBookmarksImage,
+  },
+  {
+    value: "autumn",
+    labelKey: "fields.collection.autumn",
+    image: autumnBookmarksImage,
+  },
+];
+
 export interface ProductContentItem {
   icon: string;
   title: string;
@@ -99,6 +137,7 @@ export interface Product {
   originalPrice?: string;
   includes: string[];
   img: ProductImage;
+  gallery?: BookmarkCollection[];
   footerNote?: string;
   buttonText?: string;
   contents?: ProductContents;
@@ -239,7 +278,8 @@ export const products: Product[] = [
       "bookmarks.includes.styles",
       "bookmarks.includes.packaging",
     ],
-    img: bookmarksImage,
+    img: winterBookmarksImage,
+    gallery: BOOKMARK_COLLECTIONS,
     footerNote: "bookmarks.footerNote",
     buttonText: "bookmarks.buttonText",
   },

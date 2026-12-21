@@ -30,6 +30,7 @@ export function ProductsSection({ onRequestBox }: ProductsSectionProps) {
                             originalPrice={product.originalPrice}
                             includes={product.includes}
                             img={product.img}
+                            gallery={product.gallery}
                             onRequestBox={onRequestBox}
                             footerNote={product.footerNote}
                             buttonText={product.buttonText}

@@ -68,9 +68,9 @@
       "required": "La selección de color es obligatoria"
     },
     "collection": {
+      "winter": "Set Invierno",
       "halloween": "Set Halloween",
       "autumn": "Set Otoño",
-      "christmas": "Set Navidad",
       "required": "Elige una colección"
     },
     "toteDesign": {

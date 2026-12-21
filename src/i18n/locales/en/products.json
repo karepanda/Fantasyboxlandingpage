@@ -3,6 +3,8 @@
   "chooseBook": "Choose any book and the tones are coordinated with its cover.",
   "buttonText": "Request this box",
   "viewImage": "View image",
+  "previousImage": "Previous image",
+  "nextImage": "Next image",
   "includesLabel": "Includes:",
   "footerNote": "The book and shipping are added separately",
   "classicBox": {

@@ -369,13 +369,165 @@
     transform: translateY(-2px);
 }
 
+.fb-bookmark-carousel {
+    position: relative;
+}
+
+.fb-bookmark-carousel-viewport {
+    overflow: hidden;
+    touch-action: pan-y pinch-zoom;
+}
+
+.fb-bookmark-carousel-track {
+    display: flex;
+}
+
+.fb-bookmark-carousel-slide {
+    flex: 0 0 100%;
+    min-width: 0;
+}
+
+.fb-bookmark-carousel-arrow {
+    position: absolute;
+    top: 50%;
+    z-index: 3;
+    display: none;
+    width: 2.75rem;
+    height: 2.75rem;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--fb-tan);
+    border-radius: 50%;
+    background-color: var(--fb-cream);
+    color: var(--fb-dark);
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgb(0 0 0 / 18%);
+    transform: translateY(-50%);
+}
+
+.fb-bookmark-carousel-arrow:hover {
+    background-color: var(--fb-linen);
+}
+
+.fb-bookmark-carousel-arrow:focus-visible {
+    outline: 3px solid var(--fb-dark);
+    outline-offset: 3px;
+}
+
+.fb-bookmark-carousel-arrow-previous {
+    left: 0.75rem;
+}
+
+.fb-bookmark-carousel-arrow-next {
+    right: 0.75rem;
+}
+
+.fb-bookmark-carousel-dots {
+    position: absolute;
+    bottom: 0.25rem;
+    left: 50%;
+    z-index: 3;
+    display: flex;
+    gap: 0.125rem;
+    transform: translateX(-50%);
+}
+
+.fb-bookmark-carousel-dot {
+    display: grid;
+    width: 2rem;
+    height: 2rem;
+    place-items: center;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+}
+
+.fb-bookmark-carousel-dot::before {
+    width: 0.5rem;
+    height: 0.5rem;
+    border: 1px solid var(--fb-cream);
+    border-radius: 50%;
+    background-color: var(--fb-tan);
+    box-shadow: 0 1px 4px rgb(0 0 0 / 45%);
+    content: "";
+    transition: background-color 150ms ease, transform 150ms ease;
+}
+
+.fb-bookmark-carousel-dot[aria-pressed="true"]::before {
+    background-color: var(--fb-cream);
+    transform: scale(1.25);
+}
+
+.fb-bookmark-carousel-dot:focus-visible {
+    border-radius: 50%;
+    outline: 3px solid var(--fb-dark);
+    outline-offset: -2px;
+}
+
+.fb-bookmark-collection-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+}
+
+.fb-bookmark-collection-option {
+    min-width: 0;
+    overflow: hidden;
+    padding: 0;
+    border: 2px solid var(--fb-tan);
+    border-radius: 0.75rem;
+    background-color: var(--fb-cream);
+    color: var(--fb-dark);
+    cursor: pointer;
+    text-align: left;
+    transition: border-color 150ms ease, box-shadow 150ms ease, transform 150ms ease;
+}
+
+.fb-bookmark-collection-option img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+}
+
+.fb-bookmark-collection-option span {
+    display: block;
+    padding: 0.65rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.25;
+}
+
+.fb-bookmark-collection-option:hover,
+.fb-bookmark-collection-option:focus-visible {
+    border-color: var(--fb-brown);
+}
+
+.fb-bookmark-collection-option:focus-visible {
+    outline: 3px solid var(--fb-dark);
+    outline-offset: 3px;
+}
+
+.fb-bookmark-collection-option.is-selected {
+    border-color: var(--fb-coffee);
+    box-shadow: 0 0 0 3px var(--fb-tan);
+    transform: translateY(-2px);
+}
+
 @media (min-width: 36rem) {
     .fb-tote-design-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .fb-bookmark-collection-grid {
         grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 }
 
 @media (min-width: 48rem) {
+    .fb-bookmark-carousel-arrow {
+        display: flex;
+    }
     .fb-footer-content {
         grid-template-columns: minmax(14rem, 0.7fr) minmax(0, 1.3fr);
         align-items: start;

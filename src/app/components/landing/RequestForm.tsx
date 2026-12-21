@@ -3,6 +3,7 @@ import { X, CheckCircle } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { FantasyButton } from "./FantasyButton";
 import {useTranslation} from "react-i18next";
+import { BOOKMARK_COLLECTIONS, type BookmarkCollectionValue } from "../../data/landing-data";
 import tote1Image from "../../../imports/tote1-768.jpg";
 import tote2Image from "../../../imports/tote2-480.jpg";
 import tote3Image from "../../../imports/tote3-480.jpg";
@@ -19,6 +20,7 @@ interface RequestFormProps {
     productType: string;
     productLabel: string;
     initialSelectedColor?: ColorOption;
+    initialSelectedCollection?: BookmarkCollectionValue;
     hideColorSelector?: boolean;
     onClose: () => void;
 }
@@ -54,18 +56,6 @@ const COLOR_OPTIONS: ColorOption[] = [
     { name: "Orange", value: "#D97706" },
     { name: "Red", value: "#DC2626" },
     { name: "Pink", value: "#EC4899" },
-];
-
-interface CollectionOption {
-    value: string;
-    labelKey: string;
-    disabled?: boolean;
-}
-
-const COLLECTION_OPTIONS: CollectionOption[] = [
-    { value: "halloween", labelKey: "fields.collection.halloween" },
-    { value: "autumn", labelKey: "fields.collection.autumn" },
-    { value: "christmas", labelKey: "fields.collection.christmas" },
 ];
 
 interface ToteDesignOption {
@@ -126,6 +116,7 @@ export function RequestForm({
                                 productType,
                                 productLabel,
                                 initialSelectedColor,
+                                initialSelectedCollection = "winter",
                                 hideColorSelector = false,
                                 onClose,
                             }: RequestFormProps) {
@@ -145,7 +136,7 @@ export function RequestForm({
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [isSuccess, setIsSuccess] = useState(false);
     const [submitError, setSubmitError] = useState<string | null>(null);
-    const [selectedCollection, setSelectedCollection] = useState("halloween");
+    const [selectedCollection, setSelectedCollection] = useState<BookmarkCollectionValue>(initialSelectedCollection);
     const submissionInFlightRef = useRef(false);
 
     useEffect(() => {
@@ -170,7 +161,7 @@ export function RequestForm({
             // Find the color name from COLOR_OPTIONS
             const colorName = colorOptions.find((color) => color.value === data.selectedColor)?.name || "";
             const collectionName = isBookmarksSet
-                ? t(COLLECTION_OPTIONS.find((option) => option.value === selectedCollection)?.labelKey ?? "", { lng: "en" })
+                ? t(BOOKMARK_COLLECTIONS.find((option) => option.value === selectedCollection)?.labelKey ?? "", { lng: "en" })
                 : "";
             const selectedProductOption = isToteBags
                 ? data.selectedDesign
@@ -481,19 +472,25 @@ export function RequestForm({
                                 ) : isBookmarksSet ? (
                                     <div>
                                         <h3 className="fb-heading text-lg mb-4">{t("sections.chooseCollection")}</h3>
-                                        <div className="grid grid-cols-2 gap-3">
-                                            {COLLECTION_OPTIONS.map((option) => (
-                                                <FantasyButton
+                                        <div className="fb-bookmark-collection-grid">
+                                            {BOOKMARK_COLLECTIONS.map((option) => (
+                                                <button
                                                     key={option.value}
                                                     type="button"
-                                                    variant={selectedCollection === option.value ? "coffee" : "secondary"}
-                                                    disabled={option.disabled}
-                                                    className={option.disabled ? "opacity-50 cursor-not-allowed" : ""}
+                                                    className={`fb-bookmark-collection-option${selectedCollection === option.value ? " is-selected" : ""}`}
                                                     aria-pressed={selectedCollection === option.value}
                                                     onClick={() => setSelectedCollection(option.value)}
                                                 >
-                                                    {t(option.labelKey)}
-                                                </FantasyButton>
+                                                    <img
+                                                        src={option.image.src}
+                                                        width={option.image.width}
+                                                        height={option.image.height}
+                                                        alt=""
+                                                        loading="lazy"
+                                                        decoding="async"
+                                                    />
+                                                    <span>{t(option.labelKey)}</span>
+                                                </button>
                                             ))}
                                         </div>
                                     </div>
