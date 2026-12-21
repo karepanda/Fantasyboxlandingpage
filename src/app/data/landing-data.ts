@@ -1,8 +1,8 @@
 
 
-import classicBox768 from "../../imports/classicFantasyBoxOrange-768.webp";
-import cozyBox768 from "../../imports/cozyFantasyBoxBlue-768.webp";
-import bookmarks768 from "../../imports/set front-768.webp";
+import classicBox768 from "../../imports/classic-rosa-768.webp";
+import cozyBox768 from "../../imports/cozy-purple-768.webp";
+import bookmarks768 from "../../imports/set-halloween-768.webp";
 import bookSleeve768 from "../../imports/bookSleeve-768.webp";
 import sleeveBlackWhite768 from "../../imports/fundas Pequenas VMB-BGN-768.webp";
 import sleeveRedWhite768 from "../../imports/bookSleeve roja-768.webp";

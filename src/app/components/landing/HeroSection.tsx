@@ -1,6 +1,6 @@
 import { BookOpen } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import hero768 from "../../../imports/purpleAndGreenClassicFantasyBox2-768.webp";
+import hero768 from "../../../imports/cozyBlue-768.webp";
 import { FantasyButton } from "./FantasyButton";
 
 export function HeroSection() {
