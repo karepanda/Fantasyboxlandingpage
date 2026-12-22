@@ -143,7 +143,7 @@ export function ProductCard({
     }, [isZoomed]);
 
     return (
-        <div className="fb-card">
+        <div className="fb-card fb-product-card">
             {/* Image with hover overlay */}
             <div className={gallery ? "fb-card-carousel" : "relative"}>
                 <div
@@ -239,7 +239,7 @@ export function ProductCard({
                 )}
             </div>
 
-            <div className="p-6">
+            <div className="fb-product-card-body p-6">
                 <h3 className="fb-heading mb-2 text-2xl">
                     {translatedName}
                 </h3>
@@ -265,22 +265,24 @@ export function ProductCard({
                     </ul>
                 </div>
 
-                <p className="mb-4 text-sm italic opacity-70">
-                    {t(footerNote)}
-                </p>
+                <div className="fb-product-card-footer">
+                    <p className="mb-4 text-sm italic opacity-70">
+                        {t(footerNote)}
+                    </p>
 
-                <div className="fb-card-actions">
-                    {contents && <BoxContentsDialog contents={contents} />}
+                    <div className="fb-card-actions">
+                        {contents && <BoxContentsDialog contents={contents} />}
 
-                    <FantasyButton
-                        variant="coffee"
-                        onPointerEnter={() => void loadRequestForm()}
-                        onFocus={() => void loadRequestForm()}
-                        onPointerDown={() => void loadRequestForm()}
-                        onClick={handleRequestOpen}
-                    >
-                        {t(buttonText)}
-                    </FantasyButton>
+                        <FantasyButton
+                            variant="coffee"
+                            onPointerEnter={() => void loadRequestForm()}
+                            onFocus={() => void loadRequestForm()}
+                            onPointerDown={() => void loadRequestForm()}
+                            onClick={handleRequestOpen}
+                        >
+                            {t(buttonText)}
+                        </FantasyButton>
+                    </div>
                 </div>
             </div>
 

@@ -122,6 +122,22 @@
     box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1);
 }
 
+.fb-product-card {
+    display: flex;
+    height: 100%;
+    flex-direction: column;
+}
+
+.fb-product-card-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+}
+
+.fb-product-card-footer {
+    margin-top: auto;
+}
+
 .fb-icon-circle {
     display: flex;
     width: 3rem;
