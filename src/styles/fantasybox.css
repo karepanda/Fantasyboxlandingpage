@@ -369,25 +369,25 @@
     transform: translateY(-2px);
 }
 
-.fb-bookmark-carousel {
+.fb-card-carousel {
     position: relative;
 }
 
-.fb-bookmark-carousel-viewport {
+.fb-card-carousel-viewport {
     overflow: hidden;
     touch-action: pan-y pinch-zoom;
 }
 
-.fb-bookmark-carousel-track {
+.fb-card-carousel-track {
     display: flex;
 }
 
-.fb-bookmark-carousel-slide {
+.fb-card-carousel-slide {
     flex: 0 0 100%;
     min-width: 0;
 }
 
-.fb-bookmark-carousel-arrow {
+.fb-card-carousel-arrow {
     position: absolute;
     top: 50%;
     z-index: 3;
@@ -405,24 +405,24 @@
     transform: translateY(-50%);
 }
 
-.fb-bookmark-carousel-arrow:hover {
+.fb-card-carousel-arrow:hover {
     background-color: var(--fb-linen);
 }
 
-.fb-bookmark-carousel-arrow:focus-visible {
+.fb-card-carousel-arrow:focus-visible {
     outline: 3px solid var(--fb-dark);
     outline-offset: 3px;
 }
 
-.fb-bookmark-carousel-arrow-previous {
+.fb-card-carousel-arrow-previous {
     left: 0.75rem;
 }
 
-.fb-bookmark-carousel-arrow-next {
+.fb-card-carousel-arrow-next {
     right: 0.75rem;
 }
 
-.fb-bookmark-carousel-dots {
+.fb-card-carousel-dots {
     position: absolute;
     bottom: 0.25rem;
     left: 50%;
@@ -432,7 +432,7 @@
     transform: translateX(-50%);
 }
 
-.fb-bookmark-carousel-dot {
+.fb-card-carousel-dot {
     display: grid;
     width: 2rem;
     height: 2rem;
@@ -442,7 +442,7 @@
     cursor: pointer;
 }
 
-.fb-bookmark-carousel-dot::before {
+.fb-card-carousel-dot::before {
     width: 0.5rem;
     height: 0.5rem;
     border: 1px solid var(--fb-cream);
@@ -453,12 +453,12 @@
     transition: background-color 150ms ease, transform 150ms ease;
 }
 
-.fb-bookmark-carousel-dot[aria-pressed="true"]::before {
+.fb-card-carousel-dot[aria-pressed="true"]::before {
     background-color: var(--fb-cream);
     transform: scale(1.25);
 }
 
-.fb-bookmark-carousel-dot:focus-visible {
+.fb-card-carousel-dot:focus-visible {
     border-radius: 50%;
     outline: 3px solid var(--fb-dark);
     outline-offset: -2px;
@@ -525,7 +525,7 @@
 }
 
 @media (min-width: 48rem) {
-    .fb-bookmark-carousel-arrow {
+    .fb-card-carousel-arrow {
         display: flex;
     }
     .fb-footer-content {

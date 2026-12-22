@@ -3,7 +3,12 @@ import useEmblaCarousel from "embla-carousel-react";
 import { CheckCircle, ChevronLeft, ChevronRight } from "lucide-react";
 import { FantasyButton } from "./FantasyButton";
 import { useTranslation } from "react-i18next";
-import type { BookmarkCollection, ProductContents, ProductImage } from "../../data/landing-data";
+import {
+    BOOKMARK_COLLECTIONS,
+    type GalleryItem,
+    type ProductContents,
+    type ProductImage,
+} from "../../data/landing-data";
 import { BoxContentsDialog } from "./BoxContentsDialog";
 import {
     trackProductRequestOpened,
@@ -23,7 +28,7 @@ interface ProductCardProps {
     originalPrice?: string;
     includes: string[];
     img: ProductImage;
-    gallery?: BookmarkCollection[];
+    gallery?: GalleryItem[];
     onRequestBox: () => void;
     footerNote?: string;
     buttonText?: string;
@@ -56,12 +61,15 @@ export function ProductCard({
     const { t: tRequestForm } = useTranslation("requestForm");
 
     const translatedName = t(name);
-    const visibleCollection = gallery?.[selectedGalleryIndex] ?? gallery?.[0];
-    const visibleImage = visibleCollection?.image ?? img;
-    const visibleImageAlt = visibleCollection
-        ? `${translatedName} - ${tRequestForm(visibleCollection.labelKey)}`
+    const visibleItem = gallery?.[selectedGalleryIndex] ?? gallery?.[0];
+    const visibleImage = visibleItem?.image ?? img;
+    const visibleImageAlt = visibleItem
+        ? `${translatedName} - ${tRequestForm(visibleItem.labelKey)}`
         : translatedName;
-    const visibleCollectionValue = visibleCollection?.value;
+    const initialSelectedCollection = analyticsProductId === "bookmarks"
+        ? BOOKMARK_COLLECTIONS.find((collection) => collection.value === visibleItem?.value)?.value
+        : undefined;
+    const initialSelectedDesign = analyticsProductId === "tote_bags" ? visibleItem?.value : undefined;
 
     useEffect(() => {
         if (!emblaApi || !gallery) return;
@@ -137,14 +145,14 @@ export function ProductCard({
     return (
         <div className="fb-card">
             {/* Image with hover overlay */}
-            <div className={gallery ? "fb-bookmark-carousel" : "relative"}>
+            <div className={gallery ? "fb-card-carousel" : "relative"}>
                 <div
                     ref={gallery ? emblaRef : undefined}
-                    className={`group relative cursor-pointer${gallery ? " fb-bookmark-carousel-viewport" : ""}`}
+                    className={`group relative cursor-pointer${gallery ? " fb-card-carousel-viewport" : ""}`}
                     role="button"
                     tabIndex={0}
-                    aria-label={visibleCollection
-                        ? `${t("viewImage")}: ${tRequestForm(visibleCollection.labelKey)}`
+                    aria-label={visibleItem
+                        ? `${t("viewImage")}: ${tRequestForm(visibleItem.labelKey)}`
                         : t("viewImage")}
                     onClick={handleImageOpen}
                     onPointerDown={handleCarouselPointerDown}
@@ -159,14 +167,14 @@ export function ProductCard({
                     }}
                 >
                     {gallery ? (
-                        <div className="fb-bookmark-carousel-track">
-                            {gallery.map((collection) => (
-                                <div className="fb-bookmark-carousel-slide" key={collection.value}>
+                        <div className="fb-card-carousel-track">
+                            {gallery.map((item) => (
+                                <div className="fb-card-carousel-slide" key={item.value}>
                                     <img
-                                        src={collection.image.src}
-                                        width={collection.image.width}
-                                        height={collection.image.height}
-                                        alt={`${translatedName} - ${tRequestForm(collection.labelKey)}`}
+                                        src={item.image.src}
+                                        width={item.image.width}
+                                        height={item.image.height}
+                                        alt={`${translatedName} - ${tRequestForm(item.labelKey)}`}
                                         loading="lazy"
                                         decoding="async"
                                         className="h-64 w-full object-cover"
@@ -201,7 +209,7 @@ export function ProductCard({
                     <>
                         <button
                             type="button"
-                            className="fb-bookmark-carousel-arrow fb-bookmark-carousel-arrow-previous"
+                            className="fb-card-carousel-arrow fb-card-carousel-arrow-previous"
                             aria-label={t("previousImage")}
                             onClick={() => emblaApi?.scrollPrev()}
                         >
@@ -209,19 +217,19 @@ export function ProductCard({
                         </button>
                         <button
                             type="button"
-                            className="fb-bookmark-carousel-arrow fb-bookmark-carousel-arrow-next"
+                            className="fb-card-carousel-arrow fb-card-carousel-arrow-next"
                             aria-label={t("nextImage")}
                             onClick={() => emblaApi?.scrollNext()}
                         >
                             <ChevronRight aria-hidden="true" />
                         </button>
-                        <div className="fb-bookmark-carousel-dots">
-                            {gallery.map((collection, index) => (
+                        <div className="fb-card-carousel-dots">
+                            {gallery.map((item, index) => (
                                 <button
                                     type="button"
-                                    key={collection.value}
-                                    className="fb-bookmark-carousel-dot"
-                                    aria-label={tRequestForm(collection.labelKey)}
+                                    key={item.value}
+                                    className="fb-card-carousel-dot"
+                                    aria-label={tRequestForm(item.labelKey)}
                                     aria-pressed={selectedGalleryIndex === index}
                                     onClick={() => emblaApi?.scrollTo(index)}
                                 />
@@ -299,7 +307,8 @@ export function ProductCard({
                         analyticsProductId={analyticsProductId}
                         productType={productType ?? t(name, { lng: "en" })}
                         productLabel={translatedName}
-                        initialSelectedCollection={visibleCollectionValue}
+                        initialSelectedCollection={initialSelectedCollection}
+                        initialSelectedDesign={initialSelectedDesign}
                         onClose={handleRequestClose}
                     />
                 </Suspense>

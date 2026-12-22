@@ -3,13 +3,7 @@ import { X, CheckCircle } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { FantasyButton } from "./FantasyButton";
 import {useTranslation} from "react-i18next";
-import { BOOKMARK_COLLECTIONS, type BookmarkCollectionValue } from "../../data/landing-data";
-import tote1Image from "../../../imports/tote1-768.jpg";
-import tote2Image from "../../../imports/tote2-480.jpg";
-import tote3Image from "../../../imports/tote3-480.jpg";
-import tote4Image from "../../../imports/tote4-480.jpg";
-import tote5Image from "../../../imports/tote5-480.jpg";
-import tote6Image from "../../../imports/tote6-480.jpg";
+import { BOOKMARK_COLLECTIONS, TOTE_DESIGN_OPTIONS, type BookmarkCollectionValue } from "../../data/landing-data";
 import {
     trackQuoteRequestSubmitted,
     type AnalyticsProductId,
@@ -21,6 +15,7 @@ interface RequestFormProps {
     productLabel: string;
     initialSelectedColor?: ColorOption;
     initialSelectedCollection?: BookmarkCollectionValue;
+    initialSelectedDesign?: string;
     hideColorSelector?: boolean;
     onClose: () => void;
 }
@@ -58,65 +53,13 @@ const COLOR_OPTIONS: ColorOption[] = [
     { name: "Pink", value: "#EC4899" },
 ];
 
-interface ToteDesignOption {
-    value: string;
-    labelKey: string;
-    image: string;
-    width: number;
-    height: number;
-}
-
-const TOTE_DESIGN_OPTIONS: ToteDesignOption[] = [
-    {
-        value: "Tote 1 - En este momento prefiero estar leyendo",
-        labelKey: "fields.toteDesign.one",
-        image: tote1Image,
-        width: 768,
-        height: 960,
-    },
-    {
-        value: "Tote 2 - Me gustan mas los libros que las personas",
-        labelKey: "fields.toteDesign.two",
-        image: tote2Image,
-        width: 480,
-        height: 600,
-    },
-    {
-        value: "Tote 3 - Un libro al dia mantiene la realidad alejada",
-        labelKey: "fields.toteDesign.three",
-        image: tote3Image,
-        width: 480,
-        height: 600,
-    },
-    {
-        value: "Tote 4 - Traigo un libro en caso de que me aburra",
-        labelKey: "fields.toteDesign.four",
-        image: tote4Image,
-        width: 480,
-        height: 600,
-    },
-    {
-        value: "Tote 5 - Mi unica terapia es leer",
-        labelKey: "fields.toteDesign.five",
-        image: tote5Image,
-        width: 480,
-        height: 600,
-    },
-    {
-        value: "Tote 6 - Es un 10/10 pero desaparece cuando cierro el libro",
-        labelKey: "fields.toteDesign.six",
-        image: tote6Image,
-        width: 480,
-        height: 526,
-    },
-];
-
 export function RequestForm({
                                 analyticsProductId,
                                 productType,
                                 productLabel,
                                 initialSelectedColor,
                                 initialSelectedCollection = "winter",
+                                initialSelectedDesign = TOTE_DESIGN_OPTIONS[0].value,
                                 hideColorSelector = false,
                                 onClose,
                             }: RequestFormProps) {
@@ -128,7 +71,7 @@ export function RequestForm({
     const { register, handleSubmit, formState: { errors }, watch } = useForm<FormData>({
         defaultValues: {
             selectedColor: initialSelectedColor?.value ?? COLOR_OPTIONS[0].value,
-            selectedDesign: TOTE_DESIGN_OPTIONS[0].value,
+            selectedDesign: initialSelectedDesign,
             readerType: "physical",
         },
     });
@@ -453,9 +396,9 @@ export function RequestForm({
                                                     />
                                                     <span className="fb-tote-design-card">
                                                         <img
-                                                            src={option.image}
-                                                            width={option.width}
-                                                            height={option.height}
+                                                            src={option.image.src}
+                                                            width={option.image.width}
+                                                            height={option.image.height}
                                                             alt={t(option.labelKey)}
                                                             loading="lazy"
                                                             decoding="async"

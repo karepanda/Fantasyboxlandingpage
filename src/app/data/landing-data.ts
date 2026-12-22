@@ -10,7 +10,12 @@ import sleeveBlackWhite768 from "../../imports/fundas Pequenas VMB-BGN-768.webp"
 import sleeveRedWhite768 from "../../imports/bookSleeve roja-768.webp";
 import coverPinkGreen768 from "../../imports/BookCover RVB-768.webp";
 import sleeveKindle768 from "../../imports/funda kindle VMB-768.webp";
-import toteBags768 from "../../imports/tote1-768.jpg";
+import tote1Image from "../../imports/tote1-768.jpg";
+import tote2Image from "../../imports/tote2-480.jpg";
+import tote3Image from "../../imports/tote3-480.jpg";
+import tote4Image from "../../imports/tote4-480.jpg";
+import tote5Image from "../../imports/tote5-480.jpg";
+import tote6Image from "../../imports/tote6-480.jpg";
 import type { AnalyticsProductId } from "@/lib/analytics.ts";
 
 export interface ProductImage {
@@ -81,17 +86,14 @@ const sleeveKindleImage = createProductImage(
   768,
   1024,
 );
-const toteBagsImage = createProductImage(
-  toteBags768,
-  768,
-  960,
-);
 
-export interface BookmarkCollection {
-  value: "winter" | "halloween" | "autumn";
-  labelKey: string;
+export interface GalleryItem<Value extends string = string> {
+  value: Value;
+  labelKey: string; // Key in the requestForm namespace
   image: ProductImage;
 }
+
+export type BookmarkCollection = GalleryItem<"winter" | "halloween" | "autumn">;
 
 export type BookmarkCollectionValue = BookmarkCollection["value"];
 
@@ -110,6 +112,40 @@ export const BOOKMARK_COLLECTIONS: BookmarkCollection[] = [
     value: "autumn",
     labelKey: "fields.collection.autumn",
     image: autumnBookmarksImage,
+  },
+];
+
+// Each value is sent to Google Apps Script: do not change it.
+export const TOTE_DESIGN_OPTIONS: GalleryItem[] = [
+  {
+    value: "Tote 1 - En este momento prefiero estar leyendo",
+    labelKey: "fields.toteDesign.one",
+    image: createProductImage(tote1Image, 768, 960),
+  },
+  {
+    value: "Tote 2 - Me gustan mas los libros que las personas",
+    labelKey: "fields.toteDesign.two",
+    image: createProductImage(tote2Image, 480, 600),
+  },
+  {
+    value: "Tote 3 - Un libro al dia mantiene la realidad alejada",
+    labelKey: "fields.toteDesign.three",
+    image: createProductImage(tote3Image, 480, 600),
+  },
+  {
+    value: "Tote 4 - Traigo un libro en caso de que me aburra",
+    labelKey: "fields.toteDesign.four",
+    image: createProductImage(tote4Image, 480, 600),
+  },
+  {
+    value: "Tote 5 - Mi unica terapia es leer",
+    labelKey: "fields.toteDesign.five",
+    image: createProductImage(tote5Image, 480, 600),
+  },
+  {
+    value: "Tote 6 - Es un 10/10 pero desaparece cuando cierro el libro",
+    labelKey: "fields.toteDesign.six",
+    image: createProductImage(tote6Image, 480, 526),
   },
 ];
 
@@ -137,7 +173,7 @@ export interface Product {
   originalPrice?: string;
   includes: string[];
   img: ProductImage;
-  gallery?: BookmarkCollection[];
+  gallery?: GalleryItem[];
   footerNote?: string;
   buttonText?: string;
   contents?: ProductContents;
@@ -295,7 +331,8 @@ export const products: Product[] = [
       "toteBags.includes.fastening",
       "toteBags.includes.purpose",
     ],
-    img: toteBagsImage,
+    img: TOTE_DESIGN_OPTIONS[0].image,
+    gallery: TOTE_DESIGN_OPTIONS,
     footerNote: "toteBags.footerNote",
     buttonText: "toteBags.buttonText",
   },
