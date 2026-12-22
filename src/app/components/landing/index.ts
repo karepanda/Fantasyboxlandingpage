@@ -10,5 +10,6 @@ export { ProductCard } from "./ProductCard";
 export { ProductsSection } from "./ProductsSection";
 export { RequestForm } from "./RequestForm";
 export { SectionTitle } from "./SectionTitle";
+export { ShippingSection } from "./ShippingSection";
 export { StickyCta } from "./StickyCta";
 export { WhatsInsideSection } from "./WhatsInsideSection";

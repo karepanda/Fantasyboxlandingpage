@@ -7,6 +7,7 @@ import {
   HeroSection,
   HowItWorksSection,
   ProductsSection,
+  ShippingSection,
   WhatsInsideSection,
 } from "./components/landing";
 import { Header } from "./components/Header";
@@ -27,6 +28,8 @@ export default function App() {
       <HowItWorksSection />
 
       <ProductsSection onRequestBox={scrollToForm} />
+
+      <ShippingSection />
 
       <AestheticSection />
 

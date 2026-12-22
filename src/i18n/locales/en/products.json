@@ -35,6 +35,7 @@
     "buttonText": "Request bookmarks",
     "name": "Set of bookmarks",
     "desc": "Collection of laminated bookmarks",
+    "highlight": "You can also order them individually for 2.00 € each. Tell us which ones you want in the form comments.",
     "price": "7.50 EUR",
     "footerNote": "Final price depends on the postage",
     "includes": {

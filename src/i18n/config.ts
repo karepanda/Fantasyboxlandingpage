@@ -16,6 +16,7 @@ import footerEn from './locales/en/footer.json';
 import requestFormEn from './locales/en/request-form.json';
 import privacyEn from './locales/en/privacy.json';
 import promoEn from './locales/en/promo.json';
+import shippingEn from './locales/en/shipping.json';
 
 import commonEs from './locales/es/common.json';
 import heroEs from './locales/es/hero.json';
@@ -30,6 +31,7 @@ import footerEs from './locales/es/footer.json';
 import requestFormEs from './locales/es/request-form.json';
 import privacyEs from './locales/es/privacy.json';
 import promoEs from './locales/es/promo.json';
+import shippingEs from './locales/es/shipping.json';
 
 
 const resources = {
@@ -47,6 +49,7 @@ const resources = {
     requestForm: requestFormEn,
     privacy: privacyEn,
     promo: promoEn,
+    shipping: shippingEn,
   },
   es: {
     common: commonEs,
@@ -62,6 +65,7 @@ const resources = {
     requestForm: requestFormEs,
     privacy: privacyEs,
     promo: promoEs,
+    shipping: shippingEs,
   },
 };
 

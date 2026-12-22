@@ -308,6 +308,7 @@ export const products: Product[] = [
     // Keep the Google Apps Script routing value independent of the display title.
     productType: "BookMarks",
     desc: "bookmarks.desc",
+    highlight: "bookmarks.highlight",
     price: "bookmarks.price",
     includes: [
       "bookmarks.includes.collection",
