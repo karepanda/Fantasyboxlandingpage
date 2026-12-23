@@ -1,144 +1,153 @@
 
 
-import classicBoxFull from "../../imports/classicFantasyBoxOrange.webp";
-import classicBox480 from "../../imports/classicFantasyBoxOrange-480.webp";
-import classicBox768 from "../../imports/classicFantasyBoxOrange-768.webp";
-import classicBox1024 from "../../imports/classicFantasyBoxOrange-1024.webp";
-import cozyBoxFull from "../../imports/cozyFantasyBoxBlue.webp";
-import cozyBox480 from "../../imports/cozyFantasyBoxBlue-480.webp";
-import cozyBox768 from "../../imports/cozyFantasyBoxBlue-768.webp";
-import cozyBox1024 from "../../imports/cozyFantasyBoxBlue-1024.webp";
-import bookmarksFull from "../../imports/set front.webp";
-import bookmarks480 from "../../imports/set front-480.webp";
-import bookmarks768 from "../../imports/set front-768.webp";
-import bookmarks1024 from "../../imports/set front-1024.webp";
-import bookSleeveFull from "../../imports/bookSleeve.webp";
-import bookSleeve480 from "../../imports/bookSleeve-480.webp";
+import classicBox768 from "../../imports/classic-rosa-768.webp";
+import cozyBox768 from "../../imports/cozy-purple-768.webp";
+import winterBookmarks768 from "../../imports/set-winter-768.webp";
+import halloweenBookmarks768 from "../../imports/set-halloween-768.webp";
+import autumnBookmarks768 from "../../imports/set-autunm-768.webp";
 import bookSleeve768 from "../../imports/bookSleeve-768.webp";
-import bookSleeve1024 from "../../imports/bookSleeve-1024.webp";
-import sleeveBlackWhiteFull from "../../imports/fundas Pequenas VMB-BGN.webp";
-import sleeveBlackWhite480 from "../../imports/fundas Pequenas VMB-BGN-480.webp";
 import sleeveBlackWhite768 from "../../imports/fundas Pequenas VMB-BGN-768.webp";
-import sleeveBlackWhite1024 from "../../imports/fundas Pequenas VMB-BGN-1024.webp";
-import sleeveRedWhiteFull from "../../imports/bookSleeve roja.webp";
-import sleeveRedWhite480 from "../../imports/bookSleeve roja-480.webp";
 import sleeveRedWhite768 from "../../imports/bookSleeve roja-768.webp";
-import sleeveRedWhite1024 from "../../imports/bookSleeve roja-1024.webp";
-import coverPinkGreenFull from "../../imports/BookCover RVB.webp";
-import coverPinkGreen480 from "../../imports/BookCover RVB-480.webp";
 import coverPinkGreen768 from "../../imports/BookCover RVB-768.webp";
-import coverPinkGreen1024 from "../../imports/BookCover RVB-1024.webp";
-import sleeveKindleFull from "../../imports/funda kindle VMB.webp";
-import sleeveKindle480 from "../../imports/funda kindle VMB-480.webp";
 import sleeveKindle768 from "../../imports/funda kindle VMB-768.webp";
-import sleeveKindle1024 from "../../imports/funda kindle VMB-1024.webp";
-import toteBagsFull from "../../imports/tote1 prefiero estar leyendo.png";
-import toteBags480 from "../../imports/tote1-480.jpg";
-import toteBags768 from "../../imports/tote1-768.jpg";
-import toteBags1024 from "../../imports/tote1-1024.jpg";
+import tote1Image from "../../imports/tote1-768.jpg";
+import tote2Image from "../../imports/tote2-480.jpg";
+import tote3Image from "../../imports/tote3-480.jpg";
+import tote4Image from "../../imports/tote4-480.jpg";
+import tote5Image from "../../imports/tote5-480.jpg";
+import tote6Image from "../../imports/tote6-480.jpg";
 import type { AnalyticsProductId } from "@/lib/analytics.ts";
 
-export interface ResponsiveImage {
+export interface ProductImage {
   src: string;
-  srcSet: string;
-  fullSrc: string;
-  mimeType?: string;
   width: number;
   height: number;
 }
 
-function createResponsiveImage(
-  fullSrc: string,
-  src480: string,
-  src768: string,
-  src1024: string,
+function createProductImage(
+  src: string,
   width: number,
   height: number,
-  mimeType = "image/webp",
-): ResponsiveImage {
+): ProductImage {
   return {
-    src: src1024,
-    srcSet: `${src480} 480w, ${src768} 768w, ${src1024} 1024w`,
-    fullSrc,
-    mimeType,
+    src,
     width,
     height,
   };
 }
 
-const classicBoxImage = createResponsiveImage(
-  classicBoxFull,
-  classicBox480,
+const classicBoxImage = createProductImage(
   classicBox768,
-  classicBox1024,
-  3072,
-  4096,
+  768,
+  1024,
 );
-const cozyBoxImage = createResponsiveImage(
-  cozyBoxFull,
-  cozyBox480,
+const cozyBoxImage = createProductImage(
   cozyBox768,
-  cozyBox1024,
-  3071,
-  4096,
+  768,
+  1024,
 );
-const bookmarksImage = createResponsiveImage(
-  bookmarksFull,
-  bookmarks480,
-  bookmarks768,
-  bookmarks1024,
-  3072,
-  4096,
+const winterBookmarksImage = createProductImage(
+  winterBookmarks768,
+  768,
+  1024,
 );
-const bookSleeveImage = createResponsiveImage(
-  bookSleeveFull,
-  bookSleeve480,
+const halloweenBookmarksImage = createProductImage(
+  halloweenBookmarks768,
+  768,
+  1024,
+);
+const autumnBookmarksImage = createProductImage(
+  autumnBookmarks768,
+  768,
+  1024,
+);
+const bookSleeveImage = createProductImage(
   bookSleeve768,
-  bookSleeve1024,
-  4096,
-  3072,
+  768,
+  576,
 );
-const sleeveBlackWhiteImage = createResponsiveImage(
-  sleeveBlackWhiteFull,
-  sleeveBlackWhite480,
+const sleeveBlackWhiteImage = createProductImage(
   sleeveBlackWhite768,
-  sleeveBlackWhite1024,
-  3072,
-  4096,
+  768,
+  1024,
 );
-const sleeveRedWhiteImage = createResponsiveImage(
-  sleeveRedWhiteFull,
-  sleeveRedWhite480,
+const sleeveRedWhiteImage = createProductImage(
   sleeveRedWhite768,
-  sleeveRedWhite1024,
-  2772,
-  3697,
+  768,
+  1024,
 );
-const coverPinkGreenImage = createResponsiveImage(
-  coverPinkGreenFull,
-  coverPinkGreen480,
+const coverPinkGreenImage = createProductImage(
   coverPinkGreen768,
-  coverPinkGreen1024,
-  3072,
-  4096,
+  768,
+  1024,
 );
-const sleeveKindleImage = createResponsiveImage(
-  sleeveKindleFull,
-  sleeveKindle480,
+const sleeveKindleImage = createProductImage(
   sleeveKindle768,
-  sleeveKindle1024,
-  3072,
-  4096,
+  768,
+  1024,
 );
-const toteBagsImage = createResponsiveImage(
-  toteBagsFull,
-  toteBags480,
-  toteBags768,
-  toteBags1024,
-  1122,
-  1402,
-  "image/jpeg",
-);
+
+export interface GalleryItem<Value extends string = string> {
+  value: Value;
+  labelKey: string; // Key in the requestForm namespace
+  image: ProductImage;
+}
+
+export type BookmarkCollection = GalleryItem<"winter" | "halloween" | "autumn">;
+
+export type BookmarkCollectionValue = BookmarkCollection["value"];
+
+export const BOOKMARK_COLLECTIONS: BookmarkCollection[] = [
+  {
+    value: "winter",
+    labelKey: "fields.collection.winter",
+    image: winterBookmarksImage,
+  },
+  {
+    value: "halloween",
+    labelKey: "fields.collection.halloween",
+    image: halloweenBookmarksImage,
+  },
+  {
+    value: "autumn",
+    labelKey: "fields.collection.autumn",
+    image: autumnBookmarksImage,
+  },
+];
+
+// Each value is sent to Google Apps Script: do not change it.
+export const TOTE_DESIGN_OPTIONS: GalleryItem[] = [
+  {
+    value: "Tote 1 - En este momento prefiero estar leyendo",
+    labelKey: "fields.toteDesign.one",
+    image: createProductImage(tote1Image, 768, 960),
+  },
+  {
+    value: "Tote 2 - Me gustan mas los libros que las personas",
+    labelKey: "fields.toteDesign.two",
+    image: createProductImage(tote2Image, 480, 600),
+  },
+  {
+    value: "Tote 3 - Un libro al dia mantiene la realidad alejada",
+    labelKey: "fields.toteDesign.three",
+    image: createProductImage(tote3Image, 480, 600),
+  },
+  {
+    value: "Tote 4 - Traigo un libro en caso de que me aburra",
+    labelKey: "fields.toteDesign.four",
+    image: createProductImage(tote4Image, 480, 600),
+  },
+  {
+    value: "Tote 5 - Mi unica terapia es leer",
+    labelKey: "fields.toteDesign.five",
+    image: createProductImage(tote5Image, 480, 600),
+  },
+  {
+    value: "Tote 6 - Es un 10/10 pero desaparece cuando cierro el libro",
+    labelKey: "fields.toteDesign.six",
+    image: createProductImage(tote6Image, 480, 526),
+  },
+];
 
 export interface ProductContentItem {
   icon: string;
@@ -159,10 +168,12 @@ export interface Product {
   name: string;
   productType?: string;
   desc: string;
+  highlight?: string;
   price?: string;
   originalPrice?: string;
   includes: string[];
-  img: ResponsiveImage;
+  img: ProductImage;
+  gallery?: GalleryItem[];
   footerNote?: string;
   buttonText?: string;
   contents?: ProductContents;
@@ -181,6 +192,7 @@ export const products: Product[] = [
     analyticsId: "classic_box",
     name: "classicBox.name",
     desc: "classicBox.desc",
+    highlight: "chooseBook",
     price: "classicBox.price",
     includes: [
       "contentDialog.classic.items.sleeve.title",
@@ -241,6 +253,7 @@ export const products: Product[] = [
     analyticsId: "cozy_box",
     name: "cozyBox.name",
     desc: "cozyBox.desc",
+    highlight: "chooseBook",
     price: "cozyBox.price",
     includes: [
       "cozyBox.includes.everything",
@@ -295,13 +308,15 @@ export const products: Product[] = [
     // Keep the Google Apps Script routing value independent of the display title.
     productType: "BookMarks",
     desc: "bookmarks.desc",
+    highlight: "bookmarks.highlight",
     price: "bookmarks.price",
     includes: [
       "bookmarks.includes.collection",
       "bookmarks.includes.styles",
       "bookmarks.includes.packaging",
     ],
-    img: bookmarksImage,
+    img: winterBookmarksImage,
+    gallery: BOOKMARK_COLLECTIONS,
     footerNote: "bookmarks.footerNote",
     buttonText: "bookmarks.buttonText",
   },
@@ -317,7 +332,8 @@ export const products: Product[] = [
       "toteBags.includes.fastening",
       "toteBags.includes.purpose",
     ],
-    img: toteBagsImage,
+    img: TOTE_DESIGN_OPTIONS[0].image,
+    gallery: TOTE_DESIGN_OPTIONS,
     footerNote: "toteBags.footerNote",
     buttonText: "toteBags.buttonText",
   },
@@ -332,7 +348,7 @@ export const products: Product[] = [
       "sleeve.includes.colors",
     ],
     img: bookSleeveImage,
-    footerNote: "footerNote",
+    footerNote: "sleeve.footerNote",
     buttonText: "sleeve.buttonText",
   },
 ];
@@ -344,7 +360,7 @@ export interface FinishedProduct {
   price: string;
   colorName: string;
   colorValue: string;
-  img: ResponsiveImage;
+  img: ProductImage;
 }
 
 export const finishedProducts: FinishedProduct[] = [

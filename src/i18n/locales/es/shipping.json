@@ -1,0 +1,26 @@
+{
+  "title": "Gastos de envío",
+  "groups": {
+    "boxes": "Cajas",
+    "bookmarks": "Marcapáginas",
+    "toteBags": "Tote bags",
+    "sleeves": "Fundas tejidas a crochet vendidas por separado (personalizadas y ya confeccionadas)"
+  },
+  "methods": {
+    "homeDelivery": "Entrega a domicilio",
+    "postOffice": "Entrega en oficina de correos",
+    "ordinaryLetter": "Carta ordinaria",
+    "certifiedHomeDelivery": "Certificado — entrega a domicilio",
+    "certifiedPostOffice": "Certificado — entrega en oficina de correos",
+    "vinted": "Compras en Vinted"
+  },
+  "notes": {
+    "customerRisk": "Enviada por cuenta y riesgo del cliente",
+    "vinted": "El envío se elige en Vinted"
+  },
+  "notices": {
+    "approximate": "Los precios son aproximados y se confirman en el presupuesto.",
+    "mainland": "Se aplican a la España peninsular. Para Baleares, Canarias, Ceuta, Melilla y cualquier otro destino, el envío se calcula en el presupuesto.",
+    "notIncluded": "El envío no está incluido en los precios de los productos."
+  }
+}

@@ -19,6 +19,7 @@
     font-family: var(--fb-font-body), serif;
 }
 
+
 .fb-section {
     padding: 4rem 1.25rem;
 }
@@ -121,6 +122,22 @@
     box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1);
 }
 
+.fb-product-card {
+    display: flex;
+    height: 100%;
+    flex-direction: column;
+}
+
+.fb-product-card-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+}
+
+.fb-product-card-footer {
+    margin-top: auto;
+}
+
 .fb-icon-circle {
     display: flex;
     width: 3rem;
@@ -189,6 +206,14 @@
     font-size: 0.75rem;
     font-weight: 500;
     text-decoration: line-through;
+}
+
+.fb-product-highlight {
+    margin-bottom: 1rem;
+    color: var(--fb-brown);
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.5;
 }
 
 .fb-primary-button:hover {
@@ -297,6 +322,95 @@
     gap: 1.5rem;
 }
 
+.fb-shipping-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+}
+
+.fb-shipping-card {
+    display: flex;
+    height: 100%;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1.5rem;
+    border: 1px solid var(--fb-tan);
+    border-radius: 1rem;
+    background-color: var(--fb-cream);
+    box-shadow: 0 10px 15px -3px rgb(67 40 24 / 0.08);
+}
+
+.fb-shipping-card-title {
+    font-size: 1.35rem;
+}
+
+.fb-shipping-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.fb-shipping-option {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--fb-tan);
+}
+
+.fb-shipping-option:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+}
+
+.fb-shipping-option-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+.fb-shipping-option-label {
+    color: var(--fb-text);
+    font-weight: 500;
+}
+
+.fb-shipping-option-price {
+    flex-shrink: 0;
+    color: var(--fb-dark);
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.fb-shipping-option-note {
+    margin: 0;
+    color: var(--fb-text);
+    font-size: 0.85rem;
+    line-height: 1.4;
+    opacity: 0.8;
+}
+
+.fb-shipping-notices {
+    display: grid;
+    gap: 0.75rem;
+    margin: 2rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.fb-shipping-notice {
+    padding: 0.9rem 1rem;
+    border-left: 4px solid var(--fb-brown);
+    border-radius: 0.75rem;
+    background-color: var(--fb-cream);
+    color: var(--fb-text);
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
 .fb-tote-design-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -360,13 +474,165 @@
     transform: translateY(-2px);
 }
 
+.fb-card-carousel {
+    position: relative;
+}
+
+.fb-card-carousel-viewport {
+    overflow: hidden;
+    touch-action: pan-y pinch-zoom;
+}
+
+.fb-card-carousel-track {
+    display: flex;
+}
+
+.fb-card-carousel-slide {
+    flex: 0 0 100%;
+    min-width: 0;
+}
+
+.fb-card-carousel-arrow {
+    position: absolute;
+    top: 50%;
+    z-index: 3;
+    display: none;
+    width: 2.75rem;
+    height: 2.75rem;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--fb-tan);
+    border-radius: 50%;
+    background-color: var(--fb-cream);
+    color: var(--fb-dark);
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgb(0 0 0 / 18%);
+    transform: translateY(-50%);
+}
+
+.fb-card-carousel-arrow:hover {
+    background-color: var(--fb-linen);
+}
+
+.fb-card-carousel-arrow:focus-visible {
+    outline: 3px solid var(--fb-dark);
+    outline-offset: 3px;
+}
+
+.fb-card-carousel-arrow-previous {
+    left: 0.75rem;
+}
+
+.fb-card-carousel-arrow-next {
+    right: 0.75rem;
+}
+
+.fb-card-carousel-dots {
+    position: absolute;
+    bottom: 0.25rem;
+    left: 50%;
+    z-index: 3;
+    display: flex;
+    gap: 0.125rem;
+    transform: translateX(-50%);
+}
+
+.fb-card-carousel-dot {
+    display: grid;
+    width: 2rem;
+    height: 2rem;
+    place-items: center;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+}
+
+.fb-card-carousel-dot::before {
+    width: 0.5rem;
+    height: 0.5rem;
+    border: 1px solid var(--fb-cream);
+    border-radius: 50%;
+    background-color: var(--fb-tan);
+    box-shadow: 0 1px 4px rgb(0 0 0 / 45%);
+    content: "";
+    transition: background-color 150ms ease, transform 150ms ease;
+}
+
+.fb-card-carousel-dot[aria-pressed="true"]::before {
+    background-color: var(--fb-cream);
+    transform: scale(1.25);
+}
+
+.fb-card-carousel-dot:focus-visible {
+    border-radius: 50%;
+    outline: 3px solid var(--fb-dark);
+    outline-offset: -2px;
+}
+
+.fb-bookmark-collection-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+}
+
+.fb-bookmark-collection-option {
+    min-width: 0;
+    overflow: hidden;
+    padding: 0;
+    border: 2px solid var(--fb-tan);
+    border-radius: 0.75rem;
+    background-color: var(--fb-cream);
+    color: var(--fb-dark);
+    cursor: pointer;
+    text-align: left;
+    transition: border-color 150ms ease, box-shadow 150ms ease, transform 150ms ease;
+}
+
+.fb-bookmark-collection-option img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+}
+
+.fb-bookmark-collection-option span {
+    display: block;
+    padding: 0.65rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.25;
+}
+
+.fb-bookmark-collection-option:hover,
+.fb-bookmark-collection-option:focus-visible {
+    border-color: var(--fb-brown);
+}
+
+.fb-bookmark-collection-option:focus-visible {
+    outline: 3px solid var(--fb-dark);
+    outline-offset: 3px;
+}
+
+.fb-bookmark-collection-option.is-selected {
+    border-color: var(--fb-coffee);
+    box-shadow: 0 0 0 3px var(--fb-tan);
+    transform: translateY(-2px);
+}
+
 @media (min-width: 36rem) {
     .fb-tote-design-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .fb-bookmark-collection-grid {
         grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 }
 
 @media (min-width: 48rem) {
+    .fb-card-carousel-arrow {
+        display: flex;
+    }
     .fb-footer-content {
         grid-template-columns: minmax(14rem, 0.7fr) minmax(0, 1.3fr);
         align-items: start;
@@ -388,6 +654,10 @@
     }
 
     .fb-product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .fb-shipping-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
@@ -602,3 +872,55 @@
         animation: none;
     }
 }
+
+html {
+    scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}
+
+/* PROMO-BAR START */
+:root { --fb-promo-height: 0px; }
+
+.fb-finished-products {
+    scroll-margin-top: calc(var(--fb-promo-height, 0px) + 1rem);
+}
+
+.fb-promo-bar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem 0.75rem;
+    padding: 0.5rem 0.75rem;
+    background-color: var(--fb-tan);
+    color: var(--fb-dark);
+    font-size: 0.875rem;
+    text-align: center;
+    text-transform: uppercase;
+    font-weight: bold;
+}
+
+.fb-promo-bar__text {
+    flex: 0 1 auto;
+    max-width: 32rem;
+    margin: 0;
+    line-height: 1.4;
+}
+
+.fb-promo-button {
+    flex: 0 0 auto;
+    width: auto;
+    max-width: 100%;
+    padding: 0.45rem 0.85rem;
+    font-size: 0.875rem;
+    line-height: 1.25;
+}
+/* PROMO-BAR END */

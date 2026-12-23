@@ -1,15 +1,15 @@
 {
-  "title": "¿Qué Hay Dentro de Tu FantasyBox?",
-  "subtitle": "Cada caja contiene artículos cuidadosamente curados para mejorar tu ritual de lectura",
+  "title": "¿Qué hay dentro de tu FantasyBox?",
+  "subtitle": "Cada caja contiene artículos seleccionados con cuidado para mejorar tu ritual de lectura",
   "items": {
-    "book": "Libro elegido por ti",
+    "book": "Libro elegido por ti (se paga aparte, a precio de librería)",
     "bookmark": "Marcapáginas hecho a mano",
-    "flags": "Banderas índice",
+    "flags": "Pestañas adhesivas",
     "notes": "Notas adhesivas transparentes",
     "pen": "Bolígrafo especial",
     "bookSleeve": "Funda para libro tejida a crochet",
     "extras": "Extras temáticos",
-    "packaging": "Empaque cuidadoso"
+    "packaging": "Envoltorio cuidado"
   }
 }
 

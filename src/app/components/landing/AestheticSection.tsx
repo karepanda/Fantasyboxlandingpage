@@ -27,7 +27,7 @@ export function AestheticSection() {
     };
 
     return (
-        <section className="fb-section">
+        <section id="productos-terminados" className="fb-section fb-finished-products">
             <div className="fb-container">
                 <SectionTitle className="mb-4">
                     {t("title")}
@@ -48,24 +48,15 @@ export function AestheticSection() {
                             style={{ backgroundColor: "var(--fb-tan)" }}
                         >
                             <div className="relative aspect-square">
-                                <picture className="block h-full">
-                                    <source
-                                        type="image/webp"
-                                        srcSet={product.img.srcSet}
-                                        sizes="(min-width: 40rem) 246px, (min-width: 34.5rem) 32rem, calc(100vw - 2.5rem)"
-                                    />
-                                    <img
-                                        src={product.img.src}
-                                        srcSet={product.img.srcSet}
-                                        sizes="(min-width: 40rem) 246px, (min-width: 34.5rem) 32rem, calc(100vw - 2.5rem)"
-                                        width={product.img.width}
-                                        height={product.img.height}
-                                        alt={productName}
-                                        loading="lazy"
-                                        decoding="async"
-                                        className="h-full w-full object-cover"
-                                    />
-                                </picture>
+                                <img
+                                    src={product.img.src}
+                                    width={product.img.width}
+                                    height={product.img.height}
+                                    alt={productName}
+                                    loading="lazy"
+                                    decoding="async"
+                                    className="h-full w-full object-cover"
+                                />
                                 <div className="absolute right-3 top-3 rounded-full bg-[var(--fb-cream)] px-3 py-1 text-sm font-semibold text-[var(--fb-dark)] shadow">
                                     {t(product.price)}
                                 </div>

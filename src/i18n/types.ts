@@ -22,8 +22,11 @@ export interface HeroTranslations {
 
 export interface ProductsTranslations {
   title: string;
+  chooseBook: string;
   buttonText: string;
   viewImage: string;
+  previousImage: string;
+  nextImage: string;
   includesLabel: string;
   footerNote: string;
   classicBox: {
@@ -54,6 +57,7 @@ export interface ProductsTranslations {
     buttonText: string;
     name: string;
     desc: string;
+    highlight: string;
     price: string;
     footerNote: string;
     includes: {
@@ -67,6 +71,7 @@ export interface ProductsTranslations {
     name: string;
     desc: string;
     price: string;
+    footerNote: string;
     includes: {
       fit: string;
       material: string;
@@ -313,9 +318,9 @@ export interface RequestFormTranslations {
       required: string;
     };
     collection: {
+      winter: string;
       halloween: string;
       autumn: string;
-      christmas: string;
       required: string;
     };
     toteDesign: {
@@ -347,6 +352,38 @@ export interface PrivacyTranslations {
   accept: string;
 }
 
+export interface PromoTranslations {
+  text: string;
+  button: string;
+}
+
+export interface ShippingTranslations {
+  title: string;
+  groups: {
+    boxes: string;
+    bookmarks: string;
+    toteBags: string;
+    sleeves: string;
+  };
+  methods: {
+    homeDelivery: string;
+    postOffice: string;
+    ordinaryLetter: string;
+    certifiedHomeDelivery: string;
+    certifiedPostOffice: string;
+    vinted: string;
+  };
+  notes: {
+    customerRisk: string;
+    vinted: string;
+  };
+  notices: {
+    approximate: string;
+    mainland: string;
+    notIncluded: string;
+  };
+}
+
 export interface Resources {
   common: CommonTranslations;
   hero: HeroTranslations;
@@ -360,6 +397,8 @@ export interface Resources {
   footer: FooterTranslations;
   requestForm: RequestFormTranslations;
   privacy: PrivacyTranslations;
+  promo: PromoTranslations;
+  shipping: ShippingTranslations;
 }
 
 // Declare module to enable type-safe useTranslation hook

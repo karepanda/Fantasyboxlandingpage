@@ -3,12 +3,7 @@ import { X, CheckCircle } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { FantasyButton } from "./FantasyButton";
 import {useTranslation} from "react-i18next";
-import tote1Image from "../../../imports/tote1-480.jpg";
-import tote2Image from "../../../imports/tote2-480.jpg";
-import tote3Image from "../../../imports/tote3-480.jpg";
-import tote4Image from "../../../imports/tote4-480.jpg";
-import tote5Image from "../../../imports/tote5-480.jpg";
-import tote6Image from "../../../imports/tote6-480.jpg";
+import { BOOKMARK_COLLECTIONS, TOTE_DESIGN_OPTIONS, type BookmarkCollectionValue } from "../../data/landing-data";
 import {
     trackQuoteRequestSubmitted,
     type AnalyticsProductId,
@@ -19,6 +14,8 @@ interface RequestFormProps {
     productType: string;
     productLabel: string;
     initialSelectedColor?: ColorOption;
+    initialSelectedCollection?: BookmarkCollectionValue;
+    initialSelectedDesign?: string;
     hideColorSelector?: boolean;
     onClose: () => void;
 }
@@ -56,62 +53,13 @@ const COLOR_OPTIONS: ColorOption[] = [
     { name: "Pink", value: "#EC4899" },
 ];
 
-interface CollectionOption {
-    value: string;
-    labelKey: string;
-    disabled?: boolean;
-}
-
-const COLLECTION_OPTIONS: CollectionOption[] = [
-    { value: "halloween", labelKey: "fields.collection.halloween" },
-    { value: "autumn", labelKey: "fields.collection.autumn" },
-    { value: "christmas", labelKey: "fields.collection.christmas" },
-];
-
-interface ToteDesignOption {
-    value: string;
-    labelKey: string;
-    image: string;
-}
-
-const TOTE_DESIGN_OPTIONS: ToteDesignOption[] = [
-    {
-        value: "Tote 1 - En este momento prefiero estar leyendo",
-        labelKey: "fields.toteDesign.one",
-        image: tote1Image,
-    },
-    {
-        value: "Tote 2 - Me gustan mas los libros que las personas",
-        labelKey: "fields.toteDesign.two",
-        image: tote2Image,
-    },
-    {
-        value: "Tote 3 - Un libro al dia mantiene la realidad alejada",
-        labelKey: "fields.toteDesign.three",
-        image: tote3Image,
-    },
-    {
-        value: "Tote 4 - Traigo un libro en caso de que me aburra",
-        labelKey: "fields.toteDesign.four",
-        image: tote4Image,
-    },
-    {
-        value: "Tote 5 - Mi unica terapia es leer",
-        labelKey: "fields.toteDesign.five",
-        image: tote5Image,
-    },
-    {
-        value: "Tote 6 - Es un 10/10 pero desaparece cuando cierro el libro",
-        labelKey: "fields.toteDesign.six",
-        image: tote6Image,
-    },
-];
-
 export function RequestForm({
                                 analyticsProductId,
                                 productType,
                                 productLabel,
                                 initialSelectedColor,
+                                initialSelectedCollection = "winter",
+                                initialSelectedDesign = TOTE_DESIGN_OPTIONS[0].value,
                                 hideColorSelector = false,
                                 onClose,
                             }: RequestFormProps) {
@@ -123,7 +71,7 @@ export function RequestForm({
     const { register, handleSubmit, formState: { errors }, watch } = useForm<FormData>({
         defaultValues: {
             selectedColor: initialSelectedColor?.value ?? COLOR_OPTIONS[0].value,
-            selectedDesign: TOTE_DESIGN_OPTIONS[0].value,
+            selectedDesign: initialSelectedDesign,
             readerType: "physical",
         },
     });
@@ -131,7 +79,7 @@ export function RequestForm({
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [isSuccess, setIsSuccess] = useState(false);
     const [submitError, setSubmitError] = useState<string | null>(null);
-    const [selectedCollection, setSelectedCollection] = useState("halloween");
+    const [selectedCollection, setSelectedCollection] = useState<BookmarkCollectionValue>(initialSelectedCollection);
     const submissionInFlightRef = useRef(false);
 
     useEffect(() => {
@@ -156,7 +104,7 @@ export function RequestForm({
             // Find the color name from COLOR_OPTIONS
             const colorName = colorOptions.find((color) => color.value === data.selectedColor)?.name || "";
             const collectionName = isBookmarksSet
-                ? t(COLLECTION_OPTIONS.find((option) => option.value === selectedCollection)?.labelKey ?? "", { lng: "en" })
+                ? t(BOOKMARK_COLLECTIONS.find((option) => option.value === selectedCollection)?.labelKey ?? "", { lng: "en" })
                 : "";
             const selectedProductOption = isToteBags
                 ? data.selectedDesign
@@ -438,7 +386,7 @@ export function RequestForm({
                                     <div>
                                         <h3 className="fb-heading text-lg mb-4">{t("sections.chooseToteDesign")}</h3>
                                         <div className="fb-tote-design-grid">
-                                            {TOTE_DESIGN_OPTIONS.map((option, index) => (
+                                            {TOTE_DESIGN_OPTIONS.map((option) => (
                                                 <label key={option.value} className="fb-tote-design-option">
                                                     <input
                                                         type="radio"
@@ -448,9 +396,9 @@ export function RequestForm({
                                                     />
                                                     <span className="fb-tote-design-card">
                                                         <img
-                                                            src={option.image}
-                                                            width={480}
-                                                            height={index === 5 ? 526 : 600}
+                                                            src={option.image.src}
+                                                            width={option.image.width}
+                                                            height={option.image.height}
                                                             alt={t(option.labelKey)}
                                                             loading="lazy"
                                                             decoding="async"
@@ -467,19 +415,25 @@ export function RequestForm({
                                 ) : isBookmarksSet ? (
                                     <div>
                                         <h3 className="fb-heading text-lg mb-4">{t("sections.chooseCollection")}</h3>
-                                        <div className="grid grid-cols-2 gap-3">
-                                            {COLLECTION_OPTIONS.map((option) => (
-                                                <FantasyButton
+                                        <div className="fb-bookmark-collection-grid">
+                                            {BOOKMARK_COLLECTIONS.map((option) => (
+                                                <button
                                                     key={option.value}
                                                     type="button"
-                                                    variant={selectedCollection === option.value ? "coffee" : "secondary"}
-                                                    disabled={option.disabled}
-                                                    className={option.disabled ? "opacity-50 cursor-not-allowed" : ""}
+                                                    className={`fb-bookmark-collection-option${selectedCollection === option.value ? " is-selected" : ""}`}
                                                     aria-pressed={selectedCollection === option.value}
                                                     onClick={() => setSelectedCollection(option.value)}
                                                 >
-                                                    {t(option.labelKey)}
-                                                </FantasyButton>
+                                                    <img
+                                                        src={option.image.src}
+                                                        width={option.image.width}
+                                                        height={option.image.height}
+                                                        alt=""
+                                                        loading="lazy"
+                                                        decoding="async"
+                                                    />
+                                                    <span>{t(option.labelKey)}</span>
+                                                </button>
                                             ))}
                                         </div>
                                     </div>

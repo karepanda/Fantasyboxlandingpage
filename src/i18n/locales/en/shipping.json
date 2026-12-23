@@ -1,0 +1,26 @@
+{
+  "title": "Shipping costs",
+  "groups": {
+    "boxes": "Boxes",
+    "bookmarks": "Bookmarks",
+    "toteBags": "Tote bags",
+    "sleeves": "Crochet sleeves sold separately (custom and ready-made)"
+  },
+  "methods": {
+    "homeDelivery": "Home delivery",
+    "postOffice": "Delivery to post office",
+    "ordinaryLetter": "Ordinary letter",
+    "certifiedHomeDelivery": "Certified — home delivery",
+    "certifiedPostOffice": "Certified — delivery to post office",
+    "vinted": "Vinted purchases"
+  },
+  "notes": {
+    "customerRisk": "Sent at the customer's own risk",
+    "vinted": "Shipping is chosen in Vinted"
+  },
+  "notices": {
+    "approximate": "Prices are approximate and are confirmed in the quote.",
+    "mainland": "They apply to mainland Spain. For the Balearic Islands, Canary Islands, Ceuta, Melilla and any other destination, shipping is calculated in the quote.",
+    "notIncluded": "Shipping is not included in product prices."
+  }
+}
