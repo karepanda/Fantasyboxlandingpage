@@ -22,20 +22,16 @@ Package manager is **pnpm** exclusively. Never use npm or yarn.
 - **i18n**: `i18next` + `react-i18next` + `i18next-browser-languagedetector`
 
 ## Project Architecture
-Single-page landing site for FantasyBox (book subscription box).
+Landing site for FantasyBox (book subscription box) with client-side routes (`react-router`).
 
 ### Page Layout Structure
-`src/app/App.tsx` composes the full page in this exact vertical stack order:
-1. `Header` (Sticky navigation & language switcher)
-2. `HeroSection`
-3. `HowItWorksSection`
-4. `ProductsSection`
-5. `AestheticSection`
-6. `WhatsInsideSection`
-7. `EmotionalSection`
-8. `FaqSection`
-9. `CtaSection` (Call to action form)
-10. `StickyCta` (Floating bottom bar, separate render)
+`src/app/App.tsx` renders `PromoBar`, `Header`, the routed page, `Footer` and the analytics banner. Pages live in `src/app/pages/`:
+- `/` `HomePage`: Hero, Products, Aesthetic (finished products), WhatsInside, Emotional, Cta
+- `/productos` `ProductsPage`: Products, Aesthetic
+- `/como-funciona` `HowItWorksPage`: HowItWorks, Shipping, Faq, Cta
+- any other path: `NotFoundPage`
+
+Each page has exactly one `h1`; `RouteEffects` sets title, scroll and focus on navigation.
 
 All sections live in `src/app/components/landing/`.
 

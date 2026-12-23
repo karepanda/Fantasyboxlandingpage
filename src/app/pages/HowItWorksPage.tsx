@@ -3,7 +3,7 @@ import { CtaSection, FaqSection, HowItWorksSection, ShippingSection } from "../c
 export function HowItWorksPage() {
   return (
     <>
-      <HowItWorksSection />
+      <HowItWorksSection titleAs="h1" />
       <ShippingSection />
       <FaqSection />
       <CtaSection />

@@ -29,14 +29,16 @@ const open = (path: string) => {
 };
 
 describe("routes", () => {
+  // [path, title, page h1, section headings]
   it.each([
-    ["", "FantasyBox"],
-    ["productos", "Productos · FantasyBox"],
-    ["como-funciona", "Cómo funciona · FantasyBox"],
-  ])("renders /%s with its title", (path, title) => {
+    ["", "FantasyBox", "FantasyBox", ["Nuestros productos", "Productos terminados"]],
+    ["productos", "Productos · FantasyBox", "Nuestros productos", ["Productos terminados"]],
+    ["como-funciona", "Cómo funciona · FantasyBox", "Cómo funciona", ["Gastos de envío", "Preguntas frecuentes"]],
+  ])("renders /%s with its content", (path, title, h1, sections) => {
     open(path);
     expect(document.title).toBe(title);
-    expect(screen.queryByText("Página no encontrada")).toBeNull();
+    expect(screen.getAllByRole("heading", { level: 1 }).map((node) => node.textContent)).toEqual([h1]);
+    for (const name of sections) expect(screen.getByRole("heading", { name })).toBeTruthy();
   });
 
   it("shows the not found page", () => {
@@ -44,7 +46,7 @@ describe("routes", () => {
     expect(screen.getByText("Página no encontrada")).toBeTruthy();
   });
 
-  it("opens the menu, navigates and closes it", () => {
+  it("opens the menu, navigates, closes it and focuses the new title", () => {
     open("");
     const toggle = screen.getByRole("button", { name: "Menú" });
     fireEvent.click(toggle);
@@ -52,5 +54,16 @@ describe("routes", () => {
     fireEvent.click(screen.getByRole("link", { name: "Cómo funciona" }));
     expect(window.location.pathname.endsWith("/como-funciona")).toBe(true);
     expect(toggle.getAttribute("aria-expanded")).toBe("false");
+    expect(document.activeElement?.textContent).toBe("Cómo funciona");
+  });
+
+  it("returns focus to the menu button on Escape", () => {
+    open("");
+    const toggle = screen.getByRole("button", { name: "Menú" });
+    fireEvent.click(toggle);
+    screen.getByRole("link", { name: "Productos" }).focus();
+    fireEvent.keyDown(document.activeElement!, { key: "Escape" });
+    expect(toggle.getAttribute("aria-expanded")).toBe("false");
+    expect(document.activeElement).toBe(toggle);
   });
 });

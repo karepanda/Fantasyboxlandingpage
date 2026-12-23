@@ -46,6 +46,10 @@ No new hex values in components. Add a token first.
 
 Pill buttons, 1rem card radius, soft brown shadows, 150ms transitions.
 
+## Header navigation
+
+`fb-header-content`, `fb-nav`, `fb-nav-toggle` (44 px target, below 768 px) and `fb-nav-link` (current page bold and underlined). `SectionTitle` takes `as="h1"` for a page title.
+
 ## Rules
 
 - Reuse an `fb-*` class before writing Tailwind utilities. New reusable styles go in `fantasybox.css` with the `fb-` prefix.

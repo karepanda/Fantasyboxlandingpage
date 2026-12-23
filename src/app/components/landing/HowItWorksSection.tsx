@@ -2,7 +2,7 @@ import { BookOpen, Package, CheckCircle, Clock } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { SectionTitle } from "./SectionTitle";
 
-export function HowItWorksSection() {
+export function HowItWorksSection({ titleAs }: { titleAs?: "h1" | "h2" }) {
     const { t } = useTranslation("howItWorks");
 
     const steps = [
@@ -15,7 +15,7 @@ export function HowItWorksSection() {
     return (
         <section className="fb-section">
             <div className="fb-container">
-                <SectionTitle>
+                <SectionTitle as={titleAs}>
                     {t("title")}
                 </SectionTitle>
 

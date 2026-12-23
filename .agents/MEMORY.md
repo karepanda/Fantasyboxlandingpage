@@ -3,7 +3,7 @@
 Keep this file short and limited to durable project state. Do not store credentials, personal data, temporary task notes, or full command logs.
 
 ## Current State
-- The project is a React 18 and TypeScript single-page landing site built with Vite.
+- The project is a React 18 and TypeScript site built with Vite, with client-side routes (`/`, `/productos`, `/como-funciona`). Merge to `main` without deploying until stable (2026-12-23).
 - The landing page contains bilingual product presentation, product detail dialogs, and a request form.
 - Product definitions live in `../src/app/data/landing-data.ts`; interface copy lives in the English and Spanish locale trees.
 - The custom visual language is defined in `../src/styles/fantasybox.css` and exposed through `fb-*` classes and `--fb-*` tokens.

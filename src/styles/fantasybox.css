@@ -972,8 +972,7 @@ html {
 }
 
 .fb-nav-toggle {
-    order: -1;
-    padding: 0.5rem;
+    padding: 0.625rem;
     cursor: pointer;
 }
 
@@ -999,4 +998,9 @@ html {
         flex-direction: row;
         gap: 2rem;
     }
+}
+
+/* Programmatic focus target after a route change */
+main [tabindex="-1"]:focus {
+    outline: none;
 }
