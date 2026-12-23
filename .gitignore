@@ -13,3 +13,6 @@ package-lock.json
 /.agents/skills/caveman/SKILL.md
 /.claude/skills/caveman/SKILL.md
 /skills-lock.json
+
+# Local agent worktrees
+.claude/worktrees/
