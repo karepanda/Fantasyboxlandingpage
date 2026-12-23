@@ -38,7 +38,7 @@ Fecha: 2026-12-23. Estado: fase 0 en curso. Se ejecuta en el chat con Claude, co
 | 0.2 ✅ | Tests del envío actual por tipo de producto | Cada producto genera los datos esperados |
 | 0.3 ✅ | `Code.gs`: neutralizar fórmulas, validar campos, campo trampa antispam, errores genéricos | Pruebas de envío correctas y script redesplegado |
 | 0.4 ✅ (probado en local) | Confirmar el envío con respuesta real y mostrar error si falla | Con el script caído no sale "Solicitud recibida" |
-| 0.5 | Aviso de privacidad y aviso legal, enlazados junto al botón de enviar | Publicado |
+| 0.5 (parcial: sin identidad del responsable ni aviso legal) | Aviso de privacidad y aviso legal, enlazados junto al botón de enviar | Publicado |
 | 0.6 | Reenvío de `hola@fantasybookbox.com` en Cloudflare | Llega un correo de prueba |
 
 ## Fase 1 - Páginas (en una rama, sin publicar)

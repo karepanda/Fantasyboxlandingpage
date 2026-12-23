@@ -1,4 +1,10 @@
 {
+  "dataUse": {
+    "title": "How we use your data",
+    "purpose": "We use the details in this form only to prepare your quote, contact you and, if you accept it, prepare and ship your order.",
+    "retention": "We keep your request for 12 months and then delete it.",
+    "deletion": "To ask us to delete your data, write to fantasyboxspain@gmail.com."
+  },
   "success": {
     "title": "Request Received! 🎉",
     "message": "We'll email you soon with the final price and details. Thank you for your interest in fantasyBox!",

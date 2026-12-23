@@ -12,7 +12,7 @@ GA4 receives no form content and loads only after consent (`analytics.md`).
 
 | Priority | Risk | Fix |
 | --- | --- | --- |
-| High | No privacy notice at the form: the footer covers analytics only | Privacy page plus a notice and link next to the submit button: controller, purpose, legal basis, retention, recipients, how to exercise rights. Confirm the text with an advisor or AEPD guidance |
+| High | Partial privacy notice at the form (use, 12-month retention, deletion by email): no controller identity, legal basis, recipients or legal notice (owner decision, 2026-12-23) | Complete it after confirming with an advisor. Delete requests older than 12 months by hand |
 | Low | Old requests are never deleted | Keep 12 months, then delete on schedule |
 
 Fixed; script redeployed and tested from a local site on 2026-12-23: formula injection, server validation, honeypot, global hourly limit (30), real response check, generic errors.
