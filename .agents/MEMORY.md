@@ -21,13 +21,10 @@ Keep this file short and limited to durable project state. Do not store credenti
 - The direct `gtag` wrapper must push its `arguments` object into `dataLayer`, matching Google's installer; pushing a rest-parameter array can leave the GA4 destination unregistered even though `gtag.js` downloads successfully.
 - The stored analytics choice is final in the current site UI. Privacy information remains available in the footer, but the site does not reopen the consent decision after a choice.
 
-## Known Validation Constraints
-- `pnpm build` currently stops before Vite runs because pnpm rejects ignored build scripts for `@tailwindcss/oxide` and `esbuild`.
-- The installed pnpm version warns that the `pnpm.overrides` field in `../package.json` is ignored and should live in workspace configuration.
-- The project does not currently expose a local TypeScript executable, so `pnpm exec tsc --noEmit` cannot complete without a toolchain decision.
-- `../package.json` still defines `predeploy` with `npm run build`, which conflicts with the pnpm-only policy.
-- These are pre-existing toolchain issues. Do not repair them without explicit approval; report them when they block validation.
-- The FB-003 production Vite build and English/Spanish parity check pass. Live GA4 DebugView/Realtime and network evidence still require the deployed site and access to the GA4 property.
+## Validation
+
+- `pnpm typecheck`, `pnpm test` and `pnpm build` pass (2026-12-23, pnpm 11). The build warns that the main chunk exceeds 500 kB.
+- pnpm settings (`allowBuilds`, `overrides`) live in `../pnpm-workspace.yaml`.
 
 ## Maintenance
 - Update this file after substantive work only when project state, a durable decision, a recurring mistake, or a known blocker changes.

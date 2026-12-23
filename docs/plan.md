@@ -1,6 +1,6 @@
 # Plan de trabajo - fantasybookbox.com
 
-Fecha: 2026-12-23. Estado: pendiente de aprobación. Se ejecuta en el chat con Claude, con `caveman` activo al programar.
+Fecha: 2026-12-23. Estado: fase 0 en curso. Se ejecuta en el chat con Claude, con `caveman` activo al programar.
 
 ## Decisiones tomadas
 
@@ -32,10 +32,10 @@ Fecha: 2026-12-23. Estado: pendiente de aprobación. Se ejecuta en el chat con C
 
 | # | Tarea | Hecho cuando |
 | --- | --- | --- |
-| 0.0 | Guardar la documentación en un commit en la rama de la fase 0 | Commit creado |
-| 0.0b | Sacar del repo `.claude/worktrees/tote-carousel` (se subió por error como submódulo) y añadirlo a `.gitignore` | `git status` funciona sin errores |
-| 0.1 | Arreglar `allowBuilds`, añadir `typescript` y `vitest`, quitar `npm` de `predeploy` | `build`, `typecheck` y `test` pasan |
-| 0.2 | Tests del envío actual por tipo de producto | Cada producto genera los datos esperados |
+| 0.0 ✅ | Guardar la documentación en un commit en la rama de la fase 0 | Commit creado |
+| 0.0b ✅ | Sacar del repo `.claude/worktrees/tote-carousel` (se subió por error como submódulo) y añadirlo a `.gitignore` | `git status` funciona sin errores |
+| 0.1 ✅ | Arreglar `allowBuilds`, añadir `typescript` y `vitest`, quitar `npm` de `predeploy` | `build`, `typecheck` y `test` pasan |
+| 0.2 ✅ | Tests del envío actual por tipo de producto | Cada producto genera los datos esperados |
 | 0.3 | `Code.gs`: neutralizar fórmulas, validar campos, campo trampa antispam, errores genéricos | Pruebas de envío correctas y script redesplegado |
 | 0.4 | Confirmar el envío con respuesta real y mostrar error si falla | Con el script caído no sale "Solicitud recibida" |
 | 0.5 | Aviso de privacidad y aviso legal, enlazados junto al botón de enviar | Publicado |

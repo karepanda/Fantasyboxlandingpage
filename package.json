@@ -7,7 +7,9 @@
     "build": "vite build",
     "dev": "vite",
     "preview": "vite preview",
-    "predeploy": "npm run build",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "predeploy": "pnpm build",
     "deploy": "gh-pages -d dist"
   },
   "dependencies": {
@@ -73,13 +75,19 @@
   "devDependencies": {
     "@react-buddy/ide-toolbox": "^2.4.0",
     "@tailwindcss/vite": "4.1.12",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.15",
     "@types/node": "^25.6.0",
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
     "@vitejs/plugin-react": "4.7.0",
     "gh-pages": "^6.3.0",
+    "jsdom": "^26.1.0",
     "tailwindcss": "4.1.12",
-    "vite": "6.3.5"
+    "typescript": "~5.9.3",
+    "vite": "6.3.5",
+    "vitest": "^3.2.7"
   },
   "peerDependencies": {
     "react": "18.3.1",
@@ -91,11 +99,6 @@
     },
     "react-dom": {
       "optional": true
-    }
-  },
-  "pnpm": {
-    "overrides": {
-      "vite": "6.3.5"
     }
   }
 }
