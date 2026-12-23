@@ -249,6 +249,12 @@ export interface FooterTranslations {
 }
 
 export interface RequestFormTranslations {
+  dataUse: {
+    title: string;
+    purpose: string;
+    retention: string;
+    deletion: string;
+  };
   success: {
     title: string;
     message: string;

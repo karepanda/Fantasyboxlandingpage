@@ -522,6 +522,13 @@ export function RequestForm({
                                     </div>
                                 )}
 
+                                <details className="fb-data-use">
+                                    <summary>{t("dataUse.title")}</summary>
+                                    <p>{t("dataUse.purpose")}</p>
+                                    <p>{t("dataUse.retention")}</p>
+                                    <p>{t("dataUse.deletion")}</p>
+                                </details>
+
                                 {/* Submit Button */}
                                 <div className="pt-4">
                                     <FantasyButton

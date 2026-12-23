@@ -1,4 +1,10 @@
 {
+  "dataUse": {
+    "title": "Cómo usamos tus datos",
+    "purpose": "Usamos los datos de este formulario solo para preparar tu presupuesto, contactar contigo y, si lo aceptas, preparar y enviar tu pedido.",
+    "retention": "Guardamos tu solicitud durante 12 meses y después la borramos.",
+    "deletion": "Para pedir que borremos tus datos, escribe a fantasyboxspain@gmail.com."
+  },
   "success": {
     "title": "¡Solicitud recibida! 🎉",
     "message": "Te escribiremos pronto por email con el precio final y los detalles. ¡Gracias por tu interés en fantasyBox!",

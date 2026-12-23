@@ -884,6 +884,20 @@ html {
 }
 
 /* Honeypot field: off screen for people, present for bots. */
+.fb-data-use {
+    font-size: 0.875rem;
+    color: var(--fb-text);
+}
+
+.fb-data-use summary {
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+.fb-data-use p {
+    margin-top: 0.5rem;
+}
+
 .fb-hp {
     position: absolute;
     left: -10000px;
