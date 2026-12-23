@@ -40,3 +40,16 @@ FantasyBox is a bilingual React landing page for book subscription products. Kee
 - Run relevant checks from the `change-verification` skill, including i18n parity when applicable.
 - Require `pnpm build` and `pnpm exec tsc --noEmit` for application changes; if the existing toolchain prevents either command, provide the exact blocker and never claim success.
 - For UI changes, verify keyboard behavior, browser console, and mobile and desktop layouts.
+
+## Project docs
+
+Read `docs/prd.md` first (it maps the rest), then the doc for the area you touch: `designsystem.md`, `architecture.md`, `database.md`, `security.md`, `codestyle.md`, `testing.md`, all in `docs/`. Never implement an item marked [OPEN]. Update the doc in the same change when behavior or a decision changes.
+
+## Caveman mode (always on)
+
+The `caveman` skill is active in every session and every response. Do not wait to be asked. Turn it off only when the user says "stop caveman" or "normal mode".
+
+- Load `.agents/skills/caveman/SKILL.md` when present. That file is gitignored, so these rules apply without it.
+- Answer first. No greetings, filler or recap. Keep every technical fact, negation, number, path and command exact.
+- Reply in the user's language.
+- Use normal full prose for security warnings, irreversible actions, questions to the user, and anything written to disk (code, comments, commits, docs, tickets).

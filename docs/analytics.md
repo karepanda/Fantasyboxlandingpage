@@ -37,12 +37,12 @@ The banner copy is the application's operational consent wording. The privacy ow
 | --- | --- | --- | --- |
 | `page_view` | Once per document after analytics is granted | `page_location` without query/fragment; `page_title` | Landing-page usage |
 | `product_request_opened` | An explicit action opens a quotation form | `product_id` | Product interest |
-| `quote_request_submitted` | The existing browser `fetch` resolves | `product_id` | Quotation engagement |
+| `quote_request_submitted` | Apps Script answers `success` | `product_id` | Quotation engagement |
 | `language_changed` | A user-initiated language change completes | `language_code` (`en` or `es`) | Language preference |
 
 Google may add its standard protocol and device fields. The application does not add names, email addresses, phone numbers, postal addresses, cities, postal codes, book titles, comments, designs, colors, translated product labels, or other form values.
 
-`quote_request_submitted` means the browser handed the request to the existing `no-cors` endpoint. A `no-cors` response cannot prove that the receiving Google Apps Script processed the request.
+`quote_request_submitted` is sent only after the Google Apps Script answers `success`.
 
 ### Approved product identifiers
 

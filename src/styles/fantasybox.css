@@ -883,6 +883,15 @@ html {
     }
 }
 
+/* Honeypot field: off screen for people, present for bots. */
+.fb-hp {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+
 /* PROMO-BAR START */
 :root { --fb-promo-height: 0px; }
 

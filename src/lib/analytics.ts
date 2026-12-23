@@ -38,7 +38,7 @@ export function isAnalyticsConfigured(): boolean {
 
 function setGaDisabled(disabled: boolean): void {
   if (!measurementId) return;
-  (window as AnalyticsWindow)[`ga-disable-${measurementId}`] = disabled;
+  (window as unknown as AnalyticsWindow)[`ga-disable-${measurementId}`] = disabled;
 }
 
 function ensureGtag(): void {

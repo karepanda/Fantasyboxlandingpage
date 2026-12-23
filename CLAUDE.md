@@ -84,3 +84,11 @@ Before completion, verify:
 3. No hardcoded text in components (all text flows through i18n).
 4. English and Spanish JSON files have matching keys.
 5. Custom CSS classes and `<FantasyButton>` are used where possible.
+
+## Project docs
+
+Read `docs/prd.md` first (it maps the rest), then the doc for the area you touch: `designsystem.md`, `architecture.md`, `database.md`, `security.md`, `codestyle.md`, `testing.md`, all in `docs/`. Never implement an item marked [OPEN]. Update the doc in the same change when behavior or a decision changes.
+
+## Caveman mode (always on)
+
+Always active. Rules in `.agents/AGENTS.md`, section "Caveman mode (always on)". Read and apply them at the start of every session.
