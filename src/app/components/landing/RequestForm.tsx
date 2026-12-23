@@ -529,7 +529,6 @@ export function RequestForm({
                                     <p>{t("dataUse.retention")}</p>
                                     <p>{t("dataUse.recipients")}</p>
                                     <p>{t("dataUse.rights")}</p>
-                                    <p>{t("dataUse.complaint")}</p>
                                 </details>
 
                                 {/* Submit Button */}

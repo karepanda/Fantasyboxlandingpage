@@ -256,7 +256,6 @@ export interface RequestFormTranslations {
     retention: string;
     recipients: string;
     rights: string;
-    complaint: string;
   };
   success: {
     title: string;
