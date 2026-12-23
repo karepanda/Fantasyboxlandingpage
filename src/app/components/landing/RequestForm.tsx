@@ -525,8 +525,11 @@ export function RequestForm({
                                 <details className="fb-data-use">
                                     <summary>{t("dataUse.title")}</summary>
                                     <p>{t("dataUse.purpose")}</p>
+                                    <p>{t("dataUse.legalBasis")}</p>
                                     <p>{t("dataUse.retention")}</p>
-                                    <p>{t("dataUse.deletion")}</p>
+                                    <p>{t("dataUse.recipients")}</p>
+                                    <p>{t("dataUse.rights")}</p>
+                                    <p>{t("dataUse.complaint")}</p>
                                 </details>
 
                                 {/* Submit Button */}
