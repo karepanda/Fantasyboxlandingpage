@@ -22,6 +22,11 @@ The deployed script can differ from `google-apps-script/Code.gs`; compare before
 | `readerType`, `readerModel` | Sleeve requests |
 | `deviceType` | Sent for sleeves, ignored by the script |
 | `comments` | Free text |
+| `fbExtra` | Honeypot; only present when a bot fills it |
+
+Sent as `text/plain` JSON. Response: `{ "status": "success" }` or `{ "status": "error", "message": ... }`.
+
+The script validates required fields, lengths and product types (`MAX_LENGTHS`, `PRODUCT_TYPES` in `Code.gs`). A new product or field needs the script updated and redeployed first. Form `maxLength` values must match.
 
 ## Routing
 

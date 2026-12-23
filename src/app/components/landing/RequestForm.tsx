@@ -31,6 +31,7 @@ interface FormData {
     selectedDesign: string;
     doubts: string;
     bookTitle?: string;
+    fbExtra?: string;
     readerType?: "physical" | "electronic";
     readerModel?: string;
 }
@@ -39,6 +40,8 @@ interface ColorOption {
     name: string;
     value: string;
 }
+
+const isNotBlank = (value: string | undefined) => Boolean(value?.trim());
 
 const COLOR_OPTIONS: ColorOption[] = [
     { name: "Black", value: "#000000" },
@@ -128,7 +131,8 @@ export function RequestForm({
                 comments: data.doubts,
                 readerType: data.readerType,
                 readerModel: data.readerModel,
-                specifics: data.bookTitle
+                specifics: data.bookTitle,
+                fbExtra: data.fbExtra || undefined
             };
 
             // Add product-specific fields
@@ -140,18 +144,21 @@ export function RequestForm({
                 payload.deviceType = `${data.readerType} - ${data.readerModel || ""}`;
             }
 
-            // Send it to Google Apps Script
-            await fetch(
+            // Send it to Google Apps Script. text/plain avoids a CORS preflight, which Apps Script cannot answer.
+            const response = await fetch(
                 "https://script.google.com/macros/s/AKfycbzvslkHnJok9YBGbfGugHtvamVEYjcRrf5Ffkv8s-bfunjnhi3rIsntFvhdn6JeTjU/exec",
                 {
                     method: "POST",
-                    mode: "no-cors",
                     headers: {
-                        "Content-Type": "application/json",
+                        "Content-Type": "text/plain;charset=utf-8",
                     },
                     body: JSON.stringify(payload),
                 }
             );
+            const result: { status?: string } = await response.json();
+            if (!response.ok || result.status !== "success") {
+                throw new Error("Request rejected by Apps Script");
+            }
 
             trackQuoteRequestSubmitted(analyticsProductId);
             // Set success state
@@ -203,6 +210,15 @@ export function RequestForm({
                             </div>
 
                             <form onSubmit={handleSubmit(onSubmit)} className="p-6 space-y-6 overflow-y-auto">
+                                <input
+                                    type="text"
+                                    className="fb-hp"
+                                    tabIndex={-1}
+                                    autoComplete="off"
+                                    aria-hidden="true"
+                                    {...register("fbExtra")}
+                                />
+
                                 {/* Shipment Details Section */}
                                 <div>
                                     <h3 className="fb-heading text-lg mb-4">{t("sections.shipmentDetails")}</h3>
@@ -215,9 +231,10 @@ export function RequestForm({
                                             </label>
                                             <input
                                                 id="fullName"
+                                                maxLength={120}
                                                 placeholder={t("fields.fullName.placeholder")}
                                                 className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-600"
-                                                {...register("fullName", { required: t("fields.fullName.required") })}
+                                                {...register("fullName", { required: t("fields.fullName.required"), validate: (value) => isNotBlank(value) || t("fields.fullName.required") })}
                                             />
                                             {errors.fullName && (
                                                 <p className="text-red-500 text-sm mt-1">{errors.fullName.message}</p>
@@ -231,6 +248,7 @@ export function RequestForm({
                                             </label>
                                             <input
                                                 id="email"
+                                                maxLength={160}
                                                 type="email"
                                                 placeholder={t("fields.email.placeholder")}
                                                 className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-600"
@@ -254,9 +272,10 @@ export function RequestForm({
                                             </label>
                                             <input
                                                 id="shippingAddress"
+                                                maxLength={250}
                                                 placeholder={t("fields.shippingAddress.placeholder")}
                                                 className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-600"
-                                                {...register("shippingAddress", { required: t("fields.shippingAddress.required") })}
+                                                {...register("shippingAddress", { required: t("fields.shippingAddress.required"), validate: (value) => isNotBlank(value) || t("fields.shippingAddress.required") })}
                                             />
                                             {errors.shippingAddress && (
                                                 <p className="text-red-500 text-sm mt-1">{errors.shippingAddress.message}</p>
@@ -271,9 +290,10 @@ export function RequestForm({
                                                 </label>
                                                 <input
                                                     id="city"
+                                                    maxLength={100}
                                                     placeholder={t("fields.city.placeholder")}
                                                     className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-600"
-                                                    {...register("city", { required: t("fields.city.required") })}
+                                                    {...register("city", { required: t("fields.city.required"), validate: (value) => isNotBlank(value) || t("fields.city.required") })}
                                                 />
                                                 {errors.city && (
                                                     <p className="text-red-500 text-sm mt-1">{errors.city.message}</p>
@@ -286,9 +306,10 @@ export function RequestForm({
                                                 </label>
                                                 <input
                                                     id="zipCode"
+                                                    maxLength={20}
                                                     placeholder={t("fields.zipCode.placeholder")}
                                                     className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-600"
-                                                    {...register("zipCode", { required: t("fields.zipCode.required") })}
+                                                    {...register("zipCode", { required: t("fields.zipCode.required"), validate: (value) => isNotBlank(value) || t("fields.zipCode.required") })}
                                                 />
                                                 {errors.zipCode && (
                                                     <p className="text-red-500 text-sm mt-1">{errors.zipCode.message}</p>
@@ -303,9 +324,10 @@ export function RequestForm({
                                             </label>
                                             <input
                                                 id="phoneNumber"
+                                                maxLength={30}
                                                 placeholder={t("fields.phoneNumber.placeholder")}
                                                 className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-600"
-                                                {...register("phoneNumber", { required: t("fields.phoneNumber.required") })}
+                                                {...register("phoneNumber", { required: t("fields.phoneNumber.required"), validate: (value) => isNotBlank(value) || t("fields.phoneNumber.required") })}
                                             />
                                             {errors.phoneNumber && (
                                                 <p className="text-red-500 text-sm mt-1">{errors.phoneNumber.message}</p>
@@ -323,11 +345,13 @@ export function RequestForm({
                                         </label>
                                         <textarea
                                             id="bookTitle"
+                                            maxLength={1000}
                                             placeholder={t("fields.bookTitle.placeholder")}
                                             rows={3}
                                             className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-600"
                                             {...register("bookTitle", {
                                                 required: t("fields.bookTitle.required"),
+                                                validate: (value) => isNotBlank(value) || t("fields.bookTitle.required"),
                                             })}
                                         />
                                         {errors.bookTitle && (
@@ -367,6 +391,7 @@ export function RequestForm({
                                                 </label>
                                                 <input
                                                     id="readerModel"
+                                                    maxLength={100}
                                                     placeholder={t("fields.readerModel.placeholder")}
                                                     className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-600"
                                                     {...register("readerModel", {
@@ -483,6 +508,7 @@ export function RequestForm({
                                     <h3 className="fb-heading text-lg mb-4">{t("sections.doubtsOrComments")}</h3>
                                     <textarea
                                         placeholder={t("fields.doubts.placeholder")}
+                                        maxLength={2000}
                                         rows={4}
                                         className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-600"
                                         {...register("doubts")}

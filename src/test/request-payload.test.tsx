@@ -8,6 +8,7 @@ import { AestheticSection } from "../app/components/landing/AestheticSection";
 import { ProductsSection } from "../app/components/landing/ProductsSection";
 
 const fetchMock = vi.fn();
+const reply = (status: string) => ({ ok: true, json: async () => ({ status }) });
 
 class ObserverStub {
   observe() {}
@@ -25,7 +26,7 @@ beforeAll(async () => {
 });
 
 beforeEach(() => {
-  fetchMock.mockReset().mockResolvedValue({});
+  fetchMock.mockReset().mockResolvedValue(reply("success"));
   vi.stubGlobal("fetch", fetchMock);
 });
 
@@ -150,5 +151,31 @@ describe("submission", () => {
 
     await screen.findByText(i18next.t("fields.fullName.required", { ns: "requestForm" }));
     expect(fetchMock).not.toHaveBeenCalled();
+  });
+});
+
+describe("server response", () => {
+  async function submitTote() {
+    render(<ProductsSection onRequestBox={() => {}} />);
+    const form = await openForm(0, productButton("toteBags.buttonText"));
+    fill(form, customer);
+    fireEvent.submit(form);
+  }
+  const text = (key: string) => i18next.t(key, { ns: "requestForm" });
+
+  it("shows success only when the script accepts", async () => {
+    await submitTote();
+    await screen.findByText(text("success.title"));
+  });
+
+  it.each([
+    ["the script rejects", () => fetchMock.mockResolvedValue(reply("error"))],
+    ["the network fails", () => fetchMock.mockRejectedValue(new TypeError("offline"))],
+  ])("shows an error when %s", async (_name, arrange) => {
+    arrange();
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    await submitTote();
+    await screen.findByText(text("errors.submit"));
+    expect(screen.queryByText(text("success.title"))).toBeNull();
   });
 });
