@@ -2,8 +2,10 @@
   "dataUse": {
     "title": "How we use your data",
     "purpose": "We use the details in this form only to prepare your quote, contact you and, if you accept it, prepare and ship your order.",
+    "legalBasis": "We process them because you ask us for a quote and, if you accept it, to fulfil your order.",
     "retention": "We keep your request for 12 months and then delete it.",
-    "deletion": "To ask us to delete your data, write to fantasyboxspain@gmail.com."
+    "recipients": "We use Google services to store requests and receive them by email. If you place an order, Correos receives the details needed to ship it.",
+    "rights": "You can ask to see, correct or delete your data, restrict or object to its use, or receive a copy. Write to fantasyboxspain@gmail.com."
   },
   "success": {
     "title": "Request Received! 🎉",

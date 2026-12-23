@@ -252,8 +252,10 @@ export interface RequestFormTranslations {
   dataUse: {
     title: string;
     purpose: string;
+    legalBasis: string;
     retention: string;
-    deletion: string;
+    recipients: string;
+    rights: string;
   };
   success: {
     title: string;
