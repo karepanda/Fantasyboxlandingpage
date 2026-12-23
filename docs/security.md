@@ -15,7 +15,7 @@ GA4 receives no form content and loads only after consent (`analytics.md`).
 | High | No privacy notice at the form: the footer covers analytics only | Privacy page plus a notice and link next to the submit button: controller, purpose, legal basis, retention, recipients, how to exercise rights. Confirm the text with an advisor or AEPD guidance |
 | Low | Old requests are never deleted | Keep 12 months, then delete on schedule |
 
-Fixed in code, **pending redeploy of the script and the site**: formula injection, server validation, honeypot, global hourly limit (30), real response check, generic errors.
+Fixed; script redeployed and tested from a local site on 2026-12-23: formula injection, server validation, honeypot, global hourly limit (30), real response check, generic errors.
 
 ## Rules
 
@@ -30,6 +30,7 @@ Fixed in code, **pending redeploy of the script and the site**: formula injectio
 ## Before launching on Amplify
 
 - [ ] Privacy notice published
-- [ ] Hardened script and site redeployed
+- [x] Hardened script redeployed
+- [ ] Hardened site published
 - [ ] Security headers (HSTS, `X-Content-Type-Options`, `Referrer-Policy`, `frame-ancestors`): not available on the new Amplify for a Vite SPA; see decision 6 in `architecture.md`
 - [ ] `pnpm audit` reviewed
