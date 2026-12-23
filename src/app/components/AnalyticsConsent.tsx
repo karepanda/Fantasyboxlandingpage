@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { useLocation } from "react-router";
 import {
   disableAnalytics,
   enableAnalytics,
@@ -33,6 +34,8 @@ export function AnalyticsConsentBanner() {
   const { t } = useTranslation("privacy");
   const [consent, setConsent] = useState<AnalyticsConsent | null>(readStoredConsent);
 
+  const { pathname } = useLocation();
+
   useEffect(() => {
     if (consent === "granted") {
       if (enableAnalytics()) trackPageView();
@@ -40,7 +43,7 @@ export function AnalyticsConsentBanner() {
     }
 
     disableAnalytics();
-  }, [consent]);
+  }, [consent, pathname]);
 
   if (!isAnalyticsConfigured() || consent !== null) return null;
 

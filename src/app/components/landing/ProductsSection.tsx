@@ -3,11 +3,7 @@ import { products } from "../../data/landing-data";
 import { ProductCard } from "./ProductCard";
 import { SectionTitle } from "./SectionTitle";
 
-interface ProductsSectionProps {
-    onRequestBox: () => void;
-}
-
-export function ProductsSection({ onRequestBox }: ProductsSectionProps) {
+export function ProductsSection() {
     const { t } = useTranslation("products");
 
     return (
@@ -31,7 +27,6 @@ export function ProductsSection({ onRequestBox }: ProductsSectionProps) {
                             includes={product.includes}
                             img={product.img}
                             gallery={product.gallery}
-                            onRequestBox={onRequestBox}
                             footerNote={product.footerNote}
                             buttonText={product.buttonText}
                             contents={product.contents}

@@ -6,6 +6,15 @@
   "ctaRequestBox": "Request this box",
   "ctaRequestSet": "Request this set",
   "ctaRequestSleeve": "Request this sleeve",
-  "footerNote": "Final price depends on the selected book and shipping"
+  "footerNote": "Final price depends on the selected book and shipping",
+  "nav": {
+    "home": "Go to home",
+    "menu": "Menu",
+    "products": "Products",
+    "howItWorks": "How it works"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "back": "Back to home"
+  }
 }
-

@@ -29,7 +29,6 @@ interface ProductCardProps {
     includes: string[];
     img: ProductImage;
     gallery?: GalleryItem[];
-    onRequestBox: () => void;
     footerNote?: string;
     buttonText?: string;
     contents?: ProductContents;

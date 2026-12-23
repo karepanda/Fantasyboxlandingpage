@@ -6,7 +6,8 @@ Last updated: 2026-12-23.
 
 - Single-page React 18.3 + TypeScript + Vite 6.3.5 app, Tailwind 4 plus a custom CSS layer.
 - Hosting: GitHub Pages (`pnpm deploy`, `gh-pages` branch), `base: '/Fantasyboxlandingpage/'`.
-- No router, no backend of our own, no database.
+- On `main`, not yet published: `react-router` with `/`, `/productos`, `/como-funciona` and a not-found page; `404.html` is a copy of `index.html` for deep links. The published site is still single-page.
+- No backend of our own, no database.
 - i18n: `i18next`, `es` and `en`, fallback `en`, choice stored in `localStorage`.
 - Forms: `react-hook-form`; submit with `fetch` `no-cors` to Google Apps Script (`google-apps-script/Code.gs`).
 - Analytics: GA4 loaded only after consent (`analytics.md`).

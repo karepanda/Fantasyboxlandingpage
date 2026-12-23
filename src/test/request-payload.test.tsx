@@ -73,7 +73,7 @@ async function sentPayload(form: HTMLFormElement) {
 const productButton = (key: string) => i18next.t(key, { ns: "products" });
 
 describe("catalog requests", () => {
-  const renderCatalog = () => render(<ProductsSection onRequestBox={() => {}} />);
+  const renderCatalog = () => render(<ProductsSection />);
 
   it.each([
     ["FantasyBox Classic", 0],
@@ -134,7 +134,7 @@ describe("finished sleeve requests", () => {
 describe("submission", () => {
   it("sends only once on repeated submits", async () => {
     fetchMock.mockReturnValue(new Promise(() => {}));
-    render(<ProductsSection onRequestBox={() => {}} />);
+    render(<ProductsSection />);
     const form = await openForm(0, productButton("toteBags.buttonText"));
     fill(form, customer);
     fireEvent.submit(form);
@@ -145,7 +145,7 @@ describe("submission", () => {
   });
 
   it("does not send an empty form", async () => {
-    render(<ProductsSection onRequestBox={() => {}} />);
+    render(<ProductsSection />);
     const form = await openForm(0, productButton("toteBags.buttonText"));
     fireEvent.submit(form);
 
@@ -156,7 +156,7 @@ describe("submission", () => {
 
 describe("server response", () => {
   async function submitTote() {
-    render(<ProductsSection onRequestBox={() => {}} />);
+    render(<ProductsSection />);
     const form = await openForm(0, productButton("toteBags.buttonText"));
     fill(form, customer);
     fireEvent.submit(form);

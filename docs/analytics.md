@@ -77,3 +77,7 @@ Use GA4 DebugView or Realtime together with the browser Network panel.
 7. **UI:** verify the initial banner and footer notice with keyboard input at 375 px, 768 px, and 1440 px in English and Spanish. Confirm that accepting or rejecting removes all floating analytics UI.
 
 Save redacted DebugView/Realtime screenshots and Network evidence with the ticket. Do not commit customer data or the production Measurement ID in verification artifacts.
+
+## Page views with routes
+
+The app sends one `page_view` when the path changes. Before publishing, turn off "Page changes based on browser history events" in the GA4 web stream (Enhanced measurement), or each navigation may be counted twice.

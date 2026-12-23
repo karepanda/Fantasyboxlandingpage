@@ -8,6 +8,7 @@
  */
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { useNavigate } from "react-router";
 import { isReyesPromoActive } from "../../config/promo";
 import { FantasyButton } from "./FantasyButton";
 
@@ -54,6 +55,7 @@ export function PromoBar() {
   const { t } = useTranslation("promo");
   const [isActive, setIsActive] = useState(() => isReyesPromoActive());
   const barRef = useRef<HTMLDivElement>(null);
+  const navigate = useNavigate();
 
   useEffect(() => {
     if (!isActive) return;
@@ -96,18 +98,12 @@ export function PromoBar() {
     return () => window.clearTimeout(timeoutId);
   }, [isActive]);
 
-  const scrollToFinishedProducts = () => {
-    const section = document.getElementById("productos-terminados");
-    const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
-    section?.scrollIntoView({ behavior });
-  };
-
   if (!isActive) return null;
 
   return (
     <div className="fb-promo-bar" ref={barRef}>
       <p className="fb-promo-bar__text">{t("text")}</p>
-      <FantasyButton variant="primary" className="fb-promo-button" onClick={scrollToFinishedProducts}>
+      <FantasyButton variant="primary" className="fb-promo-button" onClick={() => navigate("/productos#productos-terminados")}>
         {t("button")}
       </FantasyButton>
     </div>

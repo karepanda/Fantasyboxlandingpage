@@ -1,14 +1,13 @@
 import { BookOpen } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { useNavigate } from "react-router";
 import hero768 from "../../../imports/cozyBlue-768.webp";
 import { FantasyButton } from "./FantasyButton";
 
 export function HeroSection() {
     const { t } = useTranslation("hero");
 
-    const scrollToProducts = () => {
-        document.getElementById("products")?.scrollIntoView({ behavior: "smooth" });
-    };
+    const navigate = useNavigate();
 
     return (
         <section className="relative fb-section-hero">
@@ -30,7 +29,7 @@ export function HeroSection() {
                 </p>
 
                 <div className="mb-8 flex flex-col gap-3">
-                    <FantasyButton variant="secondary" onClick={scrollToProducts}>
+                    <FantasyButton variant="secondary" onClick={() => navigate("/productos")}>
                         {t("cta")}
                     </FantasyButton>
                 </div>

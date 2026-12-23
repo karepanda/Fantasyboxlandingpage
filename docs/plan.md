@@ -48,10 +48,10 @@ Regla (2026-12-23): merge a `main` sin `pnpm deploy` hasta tener una versión es
 | # | Tarea | Hecho cuando |
 | --- | --- | --- |
 | 1.0 ✅ | Actualizar dependencias vulnerables (quedan 2 avisos en herramientas de desarrollo) | `typecheck`, `test` y `build` pasan |
-| 1.1 | Rutas con `react-router` y menú responsive (FB-009) | Todas las rutas cargan y se usan con teclado |
-| 1.2 | Repartir las secciones actuales en las páginas | Nada se pierde respecto a la web de hoy |
+| 1.1 ✅ | Rutas con `react-router` y menú responsive (FB-009) | Todas las rutas cargan y se usan con teclado |
+| 1.2 ✅ | Repartir las secciones actuales en las páginas | Nada se pierde respecto a la web de hoy |
 | 1.3 | Página no encontrada, título y descripción por página, imagen para compartir | Revisado en ES y EN, 375 y 1440 px |
-| 1.4 | Analítica: una visita por ruta | Comprobado con y sin consentimiento |
+| 1.4 (código listo, falta comprobar en GA4) | Analítica: una visita por ruta | Comprobado con y sin consentimiento |
 
 ## Fase 2 - Solicitud con varios productos
 

@@ -16,7 +16,6 @@ export function AestheticSection() {
     const handleOrder = (product: FinishedProduct) => {
         if (isFormOpeningRef.current) return;
         isFormOpeningRef.current = true;
-        document.getElementById("cta-section")?.scrollIntoView({ behavior: "smooth" });
         trackProductRequestOpened(product.analyticsId);
         setSelectedProduct(product);
     };

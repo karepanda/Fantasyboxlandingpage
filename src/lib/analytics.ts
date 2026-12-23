@@ -30,7 +30,7 @@ const scriptId = "fantasybox-ga4";
 
 let initialized = false;
 let enabled = false;
-let pageViewTracked = false;
+let lastTrackedPath: string | null = null;
 
 export function isAnalyticsConfigured(): boolean {
   return measurementId !== null;
@@ -115,13 +115,13 @@ export function disableAnalytics(): void {
 }
 
 export function trackPageView(): void {
-  if (!measurementId || !enabled || !initialized || pageViewTracked) return;
+  if (!measurementId || !enabled || !initialized || lastTrackedPath === window.location.pathname) return;
 
   window.gtag?.("event", "page_view", {
     page_location: `${window.location.origin}${window.location.pathname}`,
     page_title: document.title,
   });
-  pageViewTracked = true;
+  lastTrackedPath = window.location.pathname;
 }
 
 export function trackProductRequestOpened(productId: AnalyticsProductId): void {

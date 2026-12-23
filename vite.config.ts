@@ -1,4 +1,5 @@
 import { defineConfig } from 'vite'
+import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import tailwindcss from '@tailwindcss/vite'
@@ -19,11 +20,24 @@ function figmaAssetResolver() {
   }
 }
 
+// GitHub Pages serves 404.html for unknown paths; a copy of index.html lets the router handle them.
+function spaFallback() {
+  return {
+    name: 'spa-fallback',
+    apply: 'build' as const,
+    closeBundle() {
+      const dist = path.resolve(__dirname, 'dist')
+      fs.copyFileSync(path.join(dist, 'index.html'), path.join(dist, '404.html'))
+    },
+  }
+}
+
 export default defineConfig({
   plugins: [
     figmaAssetResolver(),
     react(),
     tailwindcss(),
+    spaFallback(),
   ],
   base: '/Fantasyboxlandingpage/',
   resolve: {

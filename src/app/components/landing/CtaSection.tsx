@@ -1,12 +1,11 @@
 import { useTranslation } from "react-i18next";
+import { useNavigate } from "react-router";
 import { FantasyButton } from "./FantasyButton";
 
 export function CtaSection() {
     const { t } = useTranslation("cta");
 
-    const scrollToProducts = () => {
-        document.getElementById("products")?.scrollIntoView({ behavior: "smooth" });
-    };
+    const navigate = useNavigate();
 
     return (
         <section id="cta-section" className="fb-section fb-section-cream py-20">
@@ -19,7 +18,7 @@ export function CtaSection() {
                     {t("subtitle")}
                 </p>
 
-                <FantasyButton className="shadow-lg" onClick={scrollToProducts}>
+                <FantasyButton className="shadow-lg" onClick={() => navigate("/productos")}>
                     {t("buttonText")}
                 </FantasyButton>
 

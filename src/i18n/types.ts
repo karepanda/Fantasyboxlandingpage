@@ -2,6 +2,16 @@
 // Type-safe namespace declarations
 
 export interface CommonTranslations {
+  nav: {
+    home: string;
+    menu: string;
+    products: string;
+    howItWorks: string;
+  };
+  notFound: {
+    title: string;
+    back: string;
+  };
   language: string;
   buttonExplore: string;
   buttonRequest: string;
