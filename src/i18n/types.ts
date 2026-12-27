@@ -154,11 +154,12 @@ export interface AestheticTranslations {
       price: string;
       colorName: string;
     };
-    PinkGreenCover: {
+    PinkBrownCover: {
       name: string;
       productType: string;
       price: string;
       colorName: string;
+      note: string;
     };
     kindleVmb: {
       name: string;

@@ -53,7 +53,7 @@ Google may add its standard protocol and device fields. The application does not
 - `knitted_sleeve`
 - `black_white_sleeve`
 - `red_white_sleeve`
-- `pink_green_cover`
+- `pink_brown_cover`
 - `kindle_vmb_sleeve`
 
 ## Manual verification

@@ -15,11 +15,12 @@
       "price": "16 EUR",
       "colorName": "Brown, Green & Natural"
     },
-    "PinkGreenCover": {
-      "name": "Purple Book Cover Sleeve",
-      "productType": "Knitted Sleeve - Purple Book Cover",
-      "price": "18 EUR",
-      "colorName": "Purple Book Cover"
+    "PinkBrownCover": {
+      "name": "Pink & Brown Book Sleeve",
+      "productType": "Knitted Sleeve - Pink & Brown",
+      "price": "16 EUR",
+      "colorName": "Pink & Brown",
+      "note": "For pocket-size paperbacks"
     },
     "kindleVmb": {
       "name": "Violet, Mint & Beige Kindle Sleeve",

@@ -15,11 +15,12 @@
       "price": "16 EUR",
       "colorName": "Roja y blanca"
     },
-    "PinkGreenCover": {
-      "name": "Funda morada para libro",
-      "productType": "Funda tejida - Funda morada para libro",
-      "price": "18 EUR",
-      "colorName": "Morado"
+    "PinkBrownCover": {
+      "name": "Funda rosa y marrón para libro",
+      "productType": "Funda tejida - rosa y marrón",
+      "price": "16 EUR",
+      "colorName": "Rosa y marrón",
+      "note": "Para libros de bolsillo"
     },
     "kindleVmb": {
       "name": "Funda Kindle violeta, menta y beige",

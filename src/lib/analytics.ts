@@ -6,7 +6,7 @@ export const ANALYTICS_PRODUCT_IDS = [
   "knitted_sleeve",
   "black_white_sleeve",
   "red_white_sleeve",
-  "pink_green_cover",
+  "pink_brown_cover",
   "kindle_vmb_sleeve",
 ] as const;
 
