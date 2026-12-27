@@ -8,7 +8,7 @@ import autumnBookmarks768 from "../../imports/set-autunm-768.webp";
 import bookSleeve768 from "../../imports/bookSleeve-768.webp";
 import sleeveBlackWhite768 from "../../imports/fundas Pequenas VMB-BGN-768.webp";
 import sleeveRedWhite768 from "../../imports/bookSleeve roja-768.webp";
-import coverPinkGreen768 from "../../imports/BookCover RVB-768.webp";
+import coverPinkBrown768 from "../../imports/funda-pinkAndBrown-768.webp";
 import sleeveKindle768 from "../../imports/funda kindle VMB-768.webp";
 import tote1Image from "../../imports/tote1-768.jpg";
 import tote2Image from "../../imports/tote2-480.jpg";
@@ -76,8 +76,8 @@ const sleeveRedWhiteImage = createProductImage(
   768,
   1024,
 );
-const coverPinkGreenImage = createProductImage(
-  coverPinkGreen768,
+const coverPinkBrownImage = createProductImage(
+  coverPinkBrown768,
   768,
   1024,
 );
@@ -360,6 +360,7 @@ export interface FinishedProduct {
   price: string;
   colorName: string;
   colorValue: string;
+  note?: string;
   img: ProductImage;
 }
 
@@ -383,13 +384,14 @@ export const finishedProducts: FinishedProduct[] = [
     img: sleeveRedWhiteImage,
   },
   {
-    analyticsId: "pink_green_cover",
-    name: "finishedProducts.PinkGreenCover.name",
-    productType: "finishedProducts.PinkGreenCover.productType",
-    price: "finishedProducts.PinkGreenCover.price",
-    colorName: "finishedProducts.PinkGreenCover.colorName",
-    colorValue: "#6B3FA0",
-    img: coverPinkGreenImage,
+    analyticsId: "pink_brown_cover",
+    name: "finishedProducts.PinkBrownCover.name",
+    productType: "finishedProducts.PinkBrownCover.productType",
+    price: "finishedProducts.PinkBrownCover.price",
+    colorName: "finishedProducts.PinkBrownCover.colorName",
+    colorValue: "#F4B6C8",
+    note: "finishedProducts.PinkBrownCover.note",
+    img: coverPinkBrownImage,
   },
   {
     analyticsId: "kindle_vmb_sleeve",

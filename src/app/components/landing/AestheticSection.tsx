@@ -63,9 +63,12 @@ export function AestheticSection() {
                             </div>
 
                             <div className="flex flex-grow flex-col justify-between gap-3 p-4 text-center">
-                                <p className="text-sm font-medium text-[var(--fb-text)]">
-                                    {productName}
-                                </p>
+                                <div>
+                                    <p className="text-sm font-medium text-[var(--fb-text)]">
+                                        {productName}
+                                    </p>
+                                    {product.note && <p className="fb-finished-note">{t(product.note)}</p>}
+                                </div>
                                 <FantasyButton
                                     variant="coffee"
                                     onPointerEnter={() => void loadRequestForm()}

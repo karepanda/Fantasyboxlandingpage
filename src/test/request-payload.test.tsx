@@ -4,8 +4,8 @@ import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/re
 import i18next from "i18next";
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import "../i18n/config";
-import { AestheticSection } from "../app/components/landing/AestheticSection";
-import { ProductsSection } from "../app/components/landing/ProductsSection";
+import { AestheticSection } from "@/app/components/landing";
+import { ProductsSection } from "@/app/components/landing";
 
 const fetchMock = vi.fn();
 const reply = (status: string) => ({ ok: true, json: async () => ({ status }) });
@@ -120,7 +120,7 @@ describe("finished sleeve requests", () => {
   it.each([
     [0, "Knitted Sleeve - Gray scale", "gray, black and white"],
     [1, "Knitted Sleeve - Red and White", "Brown, Green & Natural"],
-    [2, "Knitted Sleeve - Purple Book Cover", "Purple Book Cover"],
+    [2, "Knitted Sleeve - Pink & Brown", "Pink & Brown"],
     [3, "Knitted Sleeve - Violet, Mint & Beige Kindle", "Violet, Mint & Beige"],
   ])("sends finished sleeve %i", async (index, productType, color) => {
     render(<AestheticSection />);

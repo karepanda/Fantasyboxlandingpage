@@ -138,6 +138,13 @@
     margin-top: auto;
 }
 
+.fb-finished-note {
+    margin-top: 0.25rem;
+    color: var(--fb-text);
+    font-size: 0.75rem;
+    font-style: italic;
+}
+
 .fb-icon-circle {
     display: flex;
     width: 3rem;
