@@ -19,7 +19,7 @@ The deployed script can differ from `google-apps-script/Code.gs`; compare before
 | `color` | Selected color, bookmark set **or** tote design (overloaded) |
 | `design` | Tote design |
 | `specifics` | Book title or link |
-| `readerType`, `readerModel` | Sleeve requests |
+| `readerType`, `readerModel` | Sleeve requests. Ready-made sleeves are not asked: `electronic` if the product type contains "Kindle", otherwise `physical` |
 | `deviceType` | Sent for sleeves, ignored by the script |
 | `comments` | Free text |
 | `fbExtra` | Honeypot; only present when a bot fills it |

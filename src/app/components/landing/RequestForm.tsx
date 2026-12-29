@@ -16,7 +16,7 @@ interface RequestFormProps {
     initialSelectedColor?: ColorOption;
     initialSelectedCollection?: BookmarkCollectionValue;
     initialSelectedDesign?: string;
-    hideColorSelector?: boolean;
+    isReadyMade?: boolean;
     onClose: () => void;
 }
 
@@ -63,7 +63,7 @@ export function RequestForm({
                                 initialSelectedColor,
                                 initialSelectedCollection = "winter",
                                 initialSelectedDesign = TOTE_DESIGN_OPTIONS[0].value,
-                                hideColorSelector = false,
+                                isReadyMade = false,
                                 onClose,
                             }: RequestFormProps) {
     const { t } = useTranslation("requestForm");
@@ -115,6 +115,10 @@ export function RequestForm({
                     ? collectionName
                     : colorName;
 
+            const readerType = isReadyMade
+                ? (/kindle/i.test(productType) ? "electronic" : "physical")
+                : data.readerType;
+
             // Build the payload for Google Apps Script
             const payload: Record<string, string | undefined> = {
                 name: data.fullName,
@@ -129,7 +133,8 @@ export function RequestForm({
                 color: selectedProductOption,
                 design: isToteBags ? data.selectedDesign : undefined,
                 comments: data.doubts,
-                readerType: data.readerType,
+                // Ready-made items never ask for the reader: the product title decides it.
+                readerType,
                 readerModel: data.readerModel,
                 specifics: data.bookTitle,
                 fbExtra: data.fbExtra || undefined
@@ -141,7 +146,7 @@ export function RequestForm({
             }
 
             if (isKnittedSleeve) {
-                payload.deviceType = `${data.readerType} - ${data.readerModel || ""}`;
+                payload.deviceType = `${readerType} - ${data.readerModel || ""}`;
             }
 
             // Send it to Google Apps Script. text/plain avoids a CORS preflight, which Apps Script cannot answer.
@@ -360,7 +365,7 @@ export function RequestForm({
                                     </div>
                                 )}
 
-                                {isKnittedSleeve && (
+                                {isKnittedSleeve && !isReadyMade && (
                                     <div className="space-y-4">
                                         <h3 className="fb-heading text-lg mb-4">{t("sections.readerType")}</h3>
                                         <div className="space-y-3">
@@ -406,8 +411,8 @@ export function RequestForm({
                                     </div>
                                 )}
 
-                                {/* Color / Collection / Tote Design Selector */}
-                                {isToteBags ? (
+                                {/* Color / Collection / Tote Design Selector (ready-made items have nothing to choose) */}
+                                {isReadyMade ? null : isToteBags ? (
                                     <div>
                                         <h3 className="fb-heading text-lg mb-4">{t("sections.chooseToteDesign")}</h3>
                                         <div className="fb-tote-design-grid">
@@ -462,12 +467,6 @@ export function RequestForm({
                                             ))}
                                         </div>
                                     </div>
-                                ) : hideColorSelector ? (
-                                    <input
-                                        type="hidden"
-                                        value={initialSelectedColor?.value ?? COLOR_OPTIONS[0].value}
-                                        {...register("selectedColor", { required: t("fields.selectedColor.required") })}
-                                    />
                                 ) : (
                                     <div>
                                         <h3 className="fb-heading text-lg mb-4">{t("sections.chooseColor")}</h3>

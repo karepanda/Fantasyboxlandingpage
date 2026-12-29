@@ -118,16 +118,30 @@ describe("catalog requests", () => {
 
 describe("finished sleeve requests", () => {
   it.each([
-    [0, "Knitted Sleeve - Gray scale", "gray, black and white"],
-    [1, "Knitted Sleeve - Red and White", "Brown, Green & Natural"],
-    [2, "Knitted Sleeve - Pink & Brown", "Pink & Brown"],
-    [3, "Knitted Sleeve - Violet, Mint & Beige Kindle", "Violet, Mint & Beige"],
-  ])("sends finished sleeve %i", async (index, productType, color) => {
+    [0, "Knitted Sleeve - Gray scale", "gray, black and white", "physical"],
+    [1, "Knitted Sleeve - Red and White", "Brown, Green & Natural", "physical"],
+    [2, "Knitted Sleeve - Pink & Brown", "Pink & Brown", "physical"],
+    [3, "Knitted Sleeve - Violet, Mint & Beige Kindle", "Violet, Mint & Beige", "electronic"],
+  ])("sends finished sleeve %i", async (index, productType, color, readerType) => {
     render(<AestheticSection />);
     const form = await openForm(index, i18next.t("finishedProducts.orderButton", { ns: "aesthetic" }));
     fill(form, customer);
 
-    expect(await sentPayload(form)).toEqual({ ...basePayload, productType, color, deviceType: "physical - " });
+    expect(await sentPayload(form)).toEqual({
+      ...basePayload, productType, color, readerType, deviceType: `${readerType} - `,
+    });
+  });
+
+  it("asks only for shipping data and comments, without scrolling the page", async () => {
+    const scroll = vi.spyOn(Element.prototype, "scrollIntoView");
+    render(<AestheticSection />);
+    const form = await openForm(0, i18next.t("finishedProducts.orderButton", { ns: "aesthetic" }));
+
+    expect(form.querySelectorAll('input[type="radio"]')).toHaveLength(0);
+    expect(form.querySelector("#bookTitle")).toBeNull();
+    expect(form.querySelectorAll("textarea")).toHaveLength(1);
+    expect(scroll).not.toHaveBeenCalled();
+    scroll.mockRestore();
   });
 });
 
